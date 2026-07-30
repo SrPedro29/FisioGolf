@@ -15,11 +15,21 @@ export interface NavSection {
   hash: `#${string}`;
 }
 
-/** Secções da landing, na ordem em que aparecem na página. */
+/**
+ * Secções da landing, na ordem em que aparecem na página.
+ *
+ * ⚠️ ESTA LISTA TEM DE ESPELHAR AS SECÇÕES REALMENTE RENDERIZADAS em
+ * `app/[locale]/page.tsx`. Um item aqui sem a secção correspondente na página
+ * produz um link que não faz nada: o browser acrescenta o hash ao URL e fica
+ * tudo igual. Não há erro, não há 404 — só um link morto.
+ *
+ * Foi por isso que "testimonials" saiu daqui ao mesmo tempo que saiu da página.
+ */
 export const MAIN_NAV: readonly NavSection[] = [
   { key: "about", hash: "#sobre" },
   { key: "services", hash: "#servicos" },
   { key: "benefits", hash: "#beneficios" },
-  { key: "testimonials", hash: "#testemunhos" },
+  // Desativado — ver "Secção de testemunhos" no README.
+  // { key: "testimonials", hash: "#testemunhos" },
   { key: "location", hash: "#localizacao" },
 ] as const;

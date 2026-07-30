@@ -53,6 +53,9 @@ export const routing = defineRouting({
       pt: "/politica-de-privacidade",
       en: "/privacy-policy",
     },
+    /* Página interna de referência do sistema de design. Igual nos dois
+       idiomas porque não é conteúdo público (está marcada noindex). */
+    "/design": "/design",
   },
 });
 

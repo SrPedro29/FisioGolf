@@ -2,7 +2,9 @@
 
 Landing page + sistema de agendamento para um fisioterapeuta especializado em jogadores de golfe em Portugal.
 
-**Estado: Fase 0 concluída** — base técnica, sistema de temas e i18n. As secções da landing, o contacto e o agendamento entram nas fases seguintes (ver [Roadmap](#roadmap)).
+**Estado: Fase 1 concluída** — base técnica, sistema de temas, i18n e landing page completa com conteúdo. O formulário de contacto e o agendamento entram nas fases seguintes (ver [Roadmap](#roadmap)).
+
+Toda a copy é de exemplo e há dados que **não podem ir para produção como estão** — ver [Conteúdo a substituir](#conteúdo-a-substituir-antes-de-publicar).
 
 ---
 
@@ -49,6 +51,32 @@ Quando tiveres a paleta que queres:
 
 ---
 
+## Conteúdo a substituir antes de publicar
+
+Toda a copy atual é de exemplo. Três itens são **afirmações sobre a realidade** e não podem ir para produção como estão:
+
+| O quê                | Onde                                                       | Porquê é sensível                                                                                          |
+| -------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Credenciais          | [`src/content/credentials.ts`](src/content/credentials.ts) | Fisioterapia é profissão regulada. Alegar formação inexistente tem consequências disciplinares.            |
+| Métricas do Hero     | `messages/*.json` → `hero.stats`                           | "10+ anos", "400+ golfistas" são inventados. Números falsos numa página de saúde são publicidade enganosa. |
+| Dados do consultório | [`src/content/site.ts`](src/content/site.ts)               | Morada, telefone e coordenadas são placeholders. Procura por `TODO`.                                       |
+
+Há também **placeholders de imagem** no Hero e no Sobre, com as dimensões recomendadas indicadas no próprio bloco.
+
+### Secção de testemunhos
+
+A secção está **desativada**, não removida. Os depoimentos escritos são fictícios, e em Portugal testemunhos inventados em publicidade de serviços de saúde são passíveis de contraordenação — pelo que fica de fora até haver depoimentos reais com autorização escrita.
+
+O componente, o conteúdo e as traduções continuam todos no repositório. Para reativar:
+
+1. descomenta o `import { Testimonials }` em [`src/app/[locale]/page.tsx`](src/app/[locale]/page.tsx);
+2. descomenta o `<Testimonials locale={locale} />` na composição da página;
+3. descomenta a entrada `testimonials` em [`src/content/navigation.ts`](src/content/navigation.ts).
+
+> O passo 3 não é opcional. `MAIN_NAV` alimenta o Header e o Footer; uma entrada sem a secção correspondente na página produz um link que não faz nada — o browser acrescenta o hash ao URL e mais nada acontece. Sem erro e sem 404, é um bug que passa despercebido.
+
+---
+
 ## Arquitetura
 
 ### Princípio geral
@@ -92,6 +120,24 @@ Os caminhos são traduzidos — `/agendamento` ↔ `/en/booking` — servidos pe
 
 O fuso está fixado em `Europe/Lisbon` em [`request.ts`](src/i18n/request.ts). Sem isso, um runtime serverless em UTC mostraria um slot das 09:00 como 08:00 no horário de verão.
 
+### Animação
+
+Divisão deliberada por tipo de gatilho:
+
+| Gatilho   | Ferramenta                       | Onde                                     |
+| --------- | -------------------------------- | ---------------------------------------- |
+| Scroll    | CSS `animation-timeline: view()` | [`Reveal`](src/components/ui/reveal.tsx) |
+| Interação | Framer Motion                    | Menu mobile (cascata dos itens)          |
+| Estado    | Transições CSS                   | Header ao deslizar, hover de botões      |
+
+O `Reveal` começou como `motion.div` com `whileInView`, e isso produziu um bug sério: o componente ramificava a estrutura com base em `useReducedMotion()`, que só existe no cliente. O servidor renderizava a versão animada com `opacity: 0` inline; num utilizador com **"reduzir movimento" ativo**, o cliente renderizava um `<div>` simples. O React não corrige diferenças de atributos durante a hidratação, o `opacity: 0` do servidor permanecia — e **todas as secções ficavam invisíveis**.
+
+A regra que fica: **nunca decidir a estrutura de um componente com base numa media query só disponível no cliente.** Diferenças de estilo são recuperáveis; árvores diferentes não.
+
+A versão CSS não tem o problema por construção — sem suporte de `animation-timeline`, com movimento reduzido, ou sem JavaScript, o conteúdo está simplesmente visível. O `Reveal` passou também a Server Component, pelo que deixou de enviar JavaScript.
+
+> **Como testar:** liga "reduzir movimento" no sistema (Windows: Acessibilidade → Efeitos visuais → Efeitos de animação) e confirma que a página continua legível. Faz parte da lista de verificação antes de cada release — foi assim que este bug apareceu.
+
 ### Estrutura de pastas
 
 ```
@@ -101,14 +147,24 @@ src/
 │   ├── globals.css             Ponte tokens -> Tailwind + camada base
 │   └── [locale]/
 │       ├── layout.tsx          <html lang>, metadata, providers, skip link
-│       └── page.tsx            Pré-visualização do sistema de design (Fase 0)
+│       ├── page.tsx            Homepage — compõe as secções
+│       ├── design/             Referência do sistema de design (noindex)
+│       ├── agendamento/        Placeholder até à Fase 3
+│       ├── contacto/           Placeholder até à Fase 2
+│       └── politica-de-privacidade/
 ├── components/
-│   ├── ui/                     Primitivos (Button, ...)
-│   ├── layout/                 Header, Footer, LanguageSwitcher
+│   ├── sections/               Hero, About, Services, Benefits, Location, FinalCta
+│   ├── ui/                     Primitivos (Button, Field, Card, Sheet, Reveal, ...)
+│   ├── layout/                 Header, Footer, MobileNav, AnchorLink, Logo
 │   ├── theme/                  Injeção de CSS/script de tema
-│   └── dev/                    Theme Lab (só em desenvolvimento)
-├── content/
-│   └── site.ts                 ⚠️ DADOS DO NEGÓCIO — editar aqui
+│   └── dev/                    Theme Lab e demos (só em desenvolvimento)
+├── content/                    ⚠️ DADOS DO NEGÓCIO — editar aqui
+│   ├── site.ts                 Nome, morada, contactos, horários
+│   ├── navigation.ts           Secções da landing (espelha page.tsx)
+│   ├── services.ts             Serviços: id, ícone, duração
+│   ├── benefits.ts             Benefícios: id, ícone
+│   ├── credentials.ts          Formação e experiência
+│   └── testimonials.ts         Depoimentos (secção desativada)
 ├── i18n/                       routing, navigation, request
 ├── lib/
 │   ├── env.ts                  Variáveis públicas, validadas com Zod
@@ -193,7 +249,8 @@ Ao atualizar o Next, revê estes overrides — quando o upstream incluir as vers
 ## Roadmap
 
 - [x] **Fase 0** — Scaffold, sistema de temas, i18n, primitivos base
-- [ ] **Fase 1** — Secções da landing: Hero, Sobre, Serviços, Benefícios, Depoimentos, Localização com mapa, CTAs
+- [x] **Fase 1** — Secções da landing: Hero, Sobre, Serviços, Benefícios, Localização com mapa, CTAs
+      (testemunhos construídos mas desativados — ver acima)
 - [ ] **Fase 2** — Contacto: Zod, Route Handler, Resend, rate limiting, honeypot
 - [ ] **Fase 3** — Agendamento: Google Calendar via Service Account, geração de slots, tratamento de conflitos
 - [ ] **Fase 4** — SEO (JSON-LD, sitemap, OG images), CSP com nonce, auditoria de acessibilidade
