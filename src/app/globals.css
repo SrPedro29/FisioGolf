@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   PONTE TOKEN -> TAILWIND
+
+   Duas camadas, de propósito:
+
+     Camada 1 (--p-*)  valores crus da paleta ativa. Definidos em
+                       [data-theme="..."], injetados pelo root layout a partir
+                       de src/lib/theme/palettes.ts.
+
+     Camada 2 (@theme) nomes semânticos que geram utilitários Tailwind:
+                       bg-primary, text-muted-foreground, border-border, ...
+
+   `@theme inline` é essencial: sem `inline`, o Tailwind resolveria var(--p-*)
+   no momento do build e trocar de tema em runtime deixaria de funcionar.
+   ========================================================================== */
+
+@theme inline {
+  --color-background: var(--p-background);
+  --color-foreground: var(--p-foreground);
+
+  --color-surface: var(--p-surface);
+  --color-surface-foreground: var(--p-surface-foreground);
+
+  --color-primary: var(--p-primary);
+  --color-primary-foreground: var(--p-primary-foreground);
+
+  --color-accent: var(--p-accent);
+  --color-accent-foreground: var(--p-accent-foreground);
+
+  --color-muted: var(--p-muted);
+  --color-muted-foreground: var(--p-muted-foreground);
+
+  --color-border: var(--p-border);
+  --color-ring: var(--p-ring);
+
+  /* Estados: iguais em todos os temas (ver STATUS_COLORS em palettes.ts). */
+  --color-destructive: var(--c-destructive);
+  --color-destructive-foreground: var(--c-destructive-foreground);
+  --color-success: var(--c-success);
+  --color-success-foreground: var(--c-success-foreground);
+
+  --font-sans: var(--p-font-sans);
+  --font-display: var(--p-font-display);
+
+  /* Escala de raio derivada de um só valor por tema. */
+  --radius-sm: calc(var(--p-radius) * 0.5);
+  --radius-md: calc(var(--p-radius) * 0.75);
+  --radius-lg: var(--p-radius);
+  --radius-xl: calc(var(--p-radius) * 1.5);
+  --radius-2xl: calc(var(--p-radius) * 2);
+
+  /* Sombras discretas e neutras — nunca coloridas, para não brigar com a paleta. */
+  --shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.06);
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 8px 24px -8px rgb(0 0 0 / 0.1);
+  --shadow-lifted: 0 2px 4px 0 rgb(0 0 0 / 0.04), 0 16px 40px -12px rgb(0 0 0 / 0.16);
+
+  /* Curvas de easing partilhadas: consistência nas microinterações. */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Compensa o header fixo ao navegar para #ancoras. */
+    scroll-padding-top: 5.5rem;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * Foco visível e consistente. Usamos :focus-visible (não :focus) para não
+   * desenhar anel em cliques de rato — mas o anel aparece sempre em navegação
+   * por teclado. Requisito WCAG 2.4.7.
+   */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Títulos usam a fonte display do tema ativo. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Alvos de toque decentes em mobile sem inflar o desktop. */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+}
+
+/* ==========================================================================
+   UTILITÁRIOS DO PROJETO
+   ========================================================================== */
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem; /* 1280px */
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/** Espaçamento vertical padrão de secção — mantém o ritmo da página coerente. */
+@utility section-y {
+  padding-block: 4rem;
+
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-block: 7.5rem;
+  }
+}
+
+/** Texto acessível apenas a leitores de ecrã (ex.: "Saltar para o conteúdo"). */
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  &:focus-visible {
+    position: fixed;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* ==========================================================================
+   MOVIMENTO REDUZIDO — requisito WCAG 2.3.3
+
+   Regra global de segurança. Os componentes com Motion também consultam
+   `useReducedMotion()`, mas isto garante que nada escapa (CSS de terceiros
+   incluído).
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

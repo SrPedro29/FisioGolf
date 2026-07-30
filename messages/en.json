@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "title": "Physiotherapy for Golfers | Play pain-free again",
+    "titleTemplate": "%s | Golf Physiotherapy",
+    "description": "Specialist physiotherapy for golfers in Portugal. Swing biomechanics assessment, injury treatment and performance programmes. Book your assessment.",
+    "ogImageAlt": "Specialist physiotherapy for golf players"
+  },
+
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "mainNavLabel": "Main navigation",
+    "menu": "Menu",
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "benefits": "Benefits",
+    "testimonials": "Testimonials",
+    "location": "Location",
+    "booking": "Book a session",
+    "contact": "Get in touch",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "language": "Language"
+  },
+
+  "hero": {
+    "eyebrow": "Physiotherapy built around golf",
+    "title": "Play all 18 holes without thinking about your back.",
+    "subtitle": "A biomechanical assessment of your swing, treatment of the cause — not just the symptom — and a plan to get you back on the course with more distance and less pain.",
+    "ctaPrimary": "Book an assessment",
+    "ctaSecondary": "Get in touch",
+    "trustNote": "Private clinic · 60-minute first assessment"
+  },
+
+  "footer": {
+    "tagline": "Physiotherapy built around the golf swing. Assessment, treatment and performance, in a dedicated clinic.",
+    "navTitle": "Navigation",
+    "contactTitle": "Contact",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy policy"
+  },
+
+  "soon": {
+    "badge": "Coming soon",
+    "bookingTitle": "Book a session",
+    "bookingBody": "This page will show the clinic's live availability, synced with Google Calendar, and let you book directly. Arriving in Phase 3.",
+    "contactTitle": "Get in touch",
+    "contactBody": "This is where the contact form with full validation and email delivery will live. Arriving in Phase 2.",
+    "privacyTitle": "Privacy policy",
+    "privacyBody": "The legal text will be written with GDPR in mind — what data the contact and booking forms collect, why, for how long, and how to request deletion.",
+    "meanwhile": "In the meantime, you can get in touch directly:",
+    "back": "Back to home"
+  },
+
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "body": "The address you followed does not exist or has changed.",
+    "back": "Back to home"
+  },
+
+  "preview": {
+    "badge": "Phase 0 — design system preview",
+    "title": "Choosing the palette",
+    "intro": "Open the 🎨 panel in the bottom-right corner to switch palettes, fine-tune colours and watch WCAG contrast update live. Your choice is saved in the browser.",
+    "placeholderNote": "Reserved section. Real content arrives in Phase 1.",
+    "typography": "Typography",
+    "buttons": "Buttons and states",
+    "surfaces": "Surfaces",
+    "forms": "Form fields",
+    "swatches": "Colour tokens",
+    "cardTitle": "Swing biomechanics assessment",
+    "cardBody": "Video analysis, mobility and strength testing, plus a report on what is limiting your rotation.",
+    "cardMeta": "60 minutes",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "emailHelp": "We only use your email to reply to your enquiry.",
+    "emailError": "Please enter a valid email address.",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Describe your situation and how long you have had the pain...",
+    "toastButton": "Test notification",
+    "toastTitle": "Enquiry sent",
+    "toastBody": "I usually reply within 24 hours.",
+    "loading": "Loading",
+    "disabled": "Unavailable"
+  }
+}

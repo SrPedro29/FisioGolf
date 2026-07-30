@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "title": "Fisioterapia para Golfistas | Recupere o seu swing sem dor",
+    "titleTemplate": "%s | Fisioterapia do Golfe",
+    "description": "Fisioterapia especializada em jogadores de golfe em Portugal. Avaliação biomecânica do swing, tratamento de lesões e programas de performance. Marque a sua avaliação.",
+    "ogImageAlt": "Fisioterapia especializada para jogadores de golfe"
+  },
+
+  "nav": {
+    "skipToContent": "Saltar para o conteúdo principal",
+    "mainNavLabel": "Navegação principal",
+    "menu": "Menu",
+    "home": "Início",
+    "about": "Sobre",
+    "services": "Serviços",
+    "benefits": "Benefícios",
+    "testimonials": "Testemunhos",
+    "location": "Localização",
+    "booking": "Marcar consulta",
+    "contact": "Falar comigo",
+    "openMenu": "Abrir menu de navegação",
+    "closeMenu": "Fechar menu de navegação",
+    "language": "Idioma"
+  },
+
+  "hero": {
+    "eyebrow": "Fisioterapia dedicada ao golfe",
+    "title": "Volte a jogar 18 buracos sem pensar nas costas.",
+    "subtitle": "Avaliação biomecânica do seu swing, tratamento da causa — não só do sintoma — e um plano para voltar ao campo com mais distância e menos dor.",
+    "ctaPrimary": "Marcar avaliação",
+    "ctaSecondary": "Falar comigo",
+    "trustNote": "Consultório próprio · Primeira avaliação com 60 minutos"
+  },
+
+  "footer": {
+    "tagline": "Fisioterapia orientada ao gesto do golfe. Avaliação, tratamento e performance, num consultório dedicado.",
+    "navTitle": "Navegação",
+    "contactTitle": "Contactos",
+    "rights": "Todos os direitos reservados.",
+    "privacy": "Política de privacidade"
+  },
+
+  "soon": {
+    "badge": "Em construção",
+    "bookingTitle": "Marcação de consulta",
+    "bookingBody": "Esta página vai mostrar os horários livres do consultório em tempo real, sincronizados com o Google Calendar, e permitir marcar diretamente. Entra na Fase 3.",
+    "contactTitle": "Falar comigo",
+    "contactBody": "Aqui vai ficar o formulário de contacto com validação completa e envio de email. Entra na Fase 2.",
+    "privacyTitle": "Política de privacidade",
+    "privacyBody": "O texto legal será redigido com o RGPD em mente — que dados são recolhidos no formulário e na marcação, com que finalidade, por quanto tempo e como pedir a eliminação.",
+    "meanwhile": "Entretanto, pode contactar diretamente:",
+    "back": "Voltar ao início"
+  },
+
+  "notFound": {
+    "code": "404",
+    "title": "Página não encontrada",
+    "body": "O endereço que seguiu não existe ou foi alterado.",
+    "back": "Voltar ao início"
+  },
+
+  "preview": {
+    "badge": "Fase 0 — pré-visualização do sistema de design",
+    "title": "Escolha da paleta",
+    "intro": "Abre o painel 🎨 no canto inferior direito para trocar de paleta, afinar cores e ver o contraste WCAG ao vivo. A escolha fica guardada no browser.",
+    "placeholderNote": "Secção reservada. O conteúdo real entra na Fase 1.",
+    "typography": "Tipografia",
+    "buttons": "Botões e estados",
+    "surfaces": "Superfícies",
+    "forms": "Campos de formulário",
+    "swatches": "Tokens de cor",
+    "cardTitle": "Avaliação biomecânica do swing",
+    "cardBody": "Análise em vídeo, testes de mobilidade e força, e um relatório com o que limita a sua rotação.",
+    "cardMeta": "60 minutos",
+    "nameLabel": "Nome",
+    "namePlaceholder": "O seu nome",
+    "emailLabel": "Email",
+    "emailPlaceholder": "o.seu.email@exemplo.pt",
+    "emailHelp": "Usamos o email apenas para responder ao seu pedido.",
+    "emailError": "Introduza um endereço de email válido.",
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Descreva a sua situação e desde quando sente a dor...",
+    "toastButton": "Testar notificação",
+    "toastTitle": "Pedido enviado",
+    "toastBody": "Respondo habitualmente em menos de 24 horas.",
+    "loading": "A carregar",
+    "disabled": "Indisponível"
+  }
+}
