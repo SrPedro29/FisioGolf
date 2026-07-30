@@ -29,7 +29,141 @@
     "subtitle": "A biomechanical assessment of your swing, treatment of the cause — not just the symptom — and a plan to get you back on the course with more distance and less pain.",
     "ctaPrimary": "Book an assessment",
     "ctaSecondary": "Get in touch",
-    "trustNote": "Private clinic · 60-minute first assessment"
+    "trustNote": "Private clinic · 60-minute first assessment",
+    "imageCaption": "Photograph of the physiotherapist during an assessment",
+    "badgeTitle": "Swing assessment",
+    "badgeBody": "Video analysis included in your first session",
+    "stats": {
+      "experience": { "value": "10+", "label": "years in sports physiotherapy" },
+      "golfers": { "value": "400+", "label": "golfers treated" },
+      "duration": { "value": "60 min", "label": "first assessment" }
+    }
+  },
+
+  "about": {
+    "eyebrow": "About",
+    "title": "I treat golfers, not just sore backs.",
+    "lead": "Most golf injuries do not come from one bad movement — they come from thousands of repetitions of a pattern the body cannot sustain.",
+    "paragraph1": "The swing asks your thoracic spine to rotate while the lower back stays stable, your hip to release range, and your shoulder to work above chest height — all in under two seconds. When one of those parts falls short, another compensates. The pain shows up in the part that compensated, not the one that failed. That is why treating only where it hurts brings temporary relief.",
+    "paragraph2": "My work starts by identifying which part is missing in your specific case. From there, manual treatment resolves what is already established and the exercise programme makes sure it does not return. I do not work from generic protocols: two players with the same back pain rarely have the same cause.",
+    "credentialsTitle": "Training and experience",
+    "credentials": {
+      "degree": "BSc in Physiotherapy",
+      "tpi": "TPI Certified — Titleist Performance Institute",
+      "sports": "Postgraduate diploma in Sports Physiotherapy",
+      "manualTherapy": "Advanced training in Manual Therapy",
+      "players": "Experience with amateur and competitive players"
+    },
+    "note": "The credentials above are examples and must be replaced with the real qualifications."
+  },
+
+  "services": {
+    "eyebrow": "Services",
+    "title": "What I treat",
+    "description": "Every session starts from the same question: what in your body is limiting your swing, and what is merely a consequence of that.",
+    "durationLabel": "{minutes} min",
+    "featuredLabel": "Start here",
+    "items": {
+      "swingAssessment": {
+        "title": "Swing biomechanics assessment",
+        "description": "Video analysis of your swing cross-referenced with mobility, strength and motor control testing. You leave knowing exactly which physical restriction is limiting your rotation — and the plan to resolve it."
+      },
+      "lowBack": {
+        "title": "Golfer's low back pain",
+        "description": "The most common complaint in golf. Treatment of the established pain plus correction of what caused it: limited thoracic rotation, a stiff hip, or insufficient abdominal control through the downswing."
+      },
+      "golfersElbow": {
+        "title": "Golfer's elbow",
+        "description": "Medial epicondylitis — pain on the inner elbow, worse at impact. Tendon treatment alongside a review of what is overloading the forearm, from your grip to your acceleration sequence."
+      },
+      "shoulder": {
+        "title": "Shoulder and rotator cuff",
+        "description": "Pain at the top of the backswing or the end of the follow-through. Restoring the range and scapular stability the shoulder needs to work above chest height without impingement."
+      },
+      "thoracicMobility": {
+        "title": "Mobility and thoracic rotation",
+        "description": "For players with no pain who feel their swing is blocked. A programme focused on gaining genuine rotational range — the physical foundation of a fuller backswing."
+      },
+      "returnToPlay": {
+        "title": "Return to play",
+        "description": "A structured progression from rest back to the course, with objective criteria at each stage. It avoids the most common mistake: returning too early and breaking down on the second or third round."
+      }
+    }
+  },
+
+  "benefits": {
+    "eyebrow": "Benefits",
+    "title": "What changes in your game",
+    "description": "Not generic physiotherapy applied to someone who happens to play golf. Physiotherapy built around the specific movement you care about.",
+    "items": {
+      "rotation": {
+        "title": "More rotation, more distance",
+        "description": "Gaining thoracic rotation lengthens the backswing arc. A longer arc produces more clubhead speed for the same effort — distance that comes from mechanics, not from swinging harder."
+      },
+      "painFree": {
+        "title": "Finish the round pain-free",
+        "description": "Treating the cause rather than the symptom means the 15th hole plays like the 3rd. The difference shows up most clearly in your back-nine score."
+      },
+      "prevention": {
+        "title": "Stop returning to the same problem",
+        "description": "Every course of treatment ends with an exercise programme specific to the restriction found. That is what separates temporary relief from resolution — and prevents the relapse three months later."
+      },
+      "longevity": {
+        "title": "Keep playing for more years",
+        "description": "Most people who give up golf give it up because of pain, not lack of desire. Maintaining mobility and control is what lets you play at 60 and 70 the way you played at 40."
+      }
+    }
+  },
+
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "What players say",
+    "description": "Experiences from people who have been through the clinic.",
+    "handicapLabel": "Handicap {handicap}",
+    "proLabel": "Professional",
+    "disclaimer": "The testimonials shown are illustrative examples and will be replaced with real accounts, with the authors' permission.",
+    "items": {
+      "midHandicap": {
+        "quote": "I spent two years treating my back with no result because nobody looked at my swing. In the first session it became clear the problem was my right hip not rotating. Six weeks later I was playing 18 holes straight again.",
+        "name": "Ricardo M.",
+        "meta": "Lisbon"
+      },
+      "seniorPlayer": {
+        "quote": "At 58 I had accepted that nine holes was my limit. The mobility programme changed that. It is not just that the pain went — it is the feeling of having room in the swing again.",
+        "name": "Helena S.",
+        "meta": "Cascais"
+      },
+      "clubPro": {
+        "quote": "As a professional, what I value is the specificity. Concrete explanations of what in my mechanics was overloading the elbow, and a plan I could actually follow without stopping lessons.",
+        "name": "James C.",
+        "meta": "Algarve"
+      }
+    }
+  },
+
+  "location": {
+    "eyebrow": "Location",
+    "title": "The clinic",
+    "description": "A dedicated space, by appointment only, with no crowded waiting room. Every session gets its own time.",
+    "addressTitle": "Address",
+    "hoursTitle": "Opening hours",
+    "contactTitle": "Contact",
+    "directions": "Get directions on Google Maps",
+    "closed": "Closed",
+    "mapTitle": "Map showing the clinic location",
+    "mapPrivacyTitle": "Google map",
+    "mapPrivacyBody": "The map loads from Google's servers, which may record your IP address and set cookies. It only loads if you ask it to.",
+    "mapLoad": "Load the map",
+    "mapNote": "Loading it means accepting data sharing with Google."
+  },
+
+  "finalCta": {
+    "eyebrow": "Next step",
+    "title": "The first session answers one question: what is limiting your swing?",
+    "description": "Sixty minutes of assessment, movement analysis and a concrete plan. No obligation to commit to treatment afterwards.",
+    "ctaPrimary": "Book an assessment",
+    "ctaSecondary": "I have a question",
+    "reassurance": "Usually answered within 24 hours."
   },
 
   "footer": {
@@ -60,7 +194,7 @@
   },
 
   "preview": {
-    "badge": "Phase 0 — design system preview",
+    "badge": "Design system",
     "title": "Choosing the palette",
     "intro": "Open the 🎨 panel in the bottom-right corner to switch palettes, fine-tune colours and watch WCAG contrast update live. Your choice is saved in the browser.",
     "placeholderNote": "Reserved section. Real content arrives in Phase 1.",
@@ -85,5 +219,10 @@
     "toastBody": "I usually reply within 24 hours.",
     "loading": "Loading",
     "disabled": "Unavailable"
+  },
+
+  "imagePlaceholder": {
+    "label": "Image to be replaced",
+    "hint": "Recommended: {width}×{height} px"
   }
 }

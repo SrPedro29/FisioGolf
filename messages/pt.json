@@ -29,7 +29,141 @@
     "subtitle": "Avaliação biomecânica do seu swing, tratamento da causa — não só do sintoma — e um plano para voltar ao campo com mais distância e menos dor.",
     "ctaPrimary": "Marcar avaliação",
     "ctaSecondary": "Falar comigo",
-    "trustNote": "Consultório próprio · Primeira avaliação com 60 minutos"
+    "trustNote": "Consultório próprio · Primeira avaliação com 60 minutos",
+    "imageCaption": "Fotografia do fisioterapeuta em contexto de avaliação",
+    "badgeTitle": "Avaliação do swing",
+    "badgeBody": "Análise em vídeo incluída na primeira consulta",
+    "stats": {
+      "experience": { "value": "10+", "label": "anos em fisioterapia desportiva" },
+      "golfers": { "value": "400+", "label": "golfistas acompanhados" },
+      "duration": { "value": "60 min", "label": "primeira avaliação" }
+    }
+  },
+
+  "about": {
+    "eyebrow": "Sobre",
+    "title": "Trato golfistas, não apenas costas doridas.",
+    "lead": "A maioria das lesões no golfe não nasce de um movimento errado isolado — nasce de milhares de repetições de um padrão que o corpo não consegue sustentar.",
+    "paragraph1": "O swing exige que a coluna torácica rode enquanto a lombar se mantém estável, que a anca liberte amplitude e que o ombro trabalhe acima da linha do peito, tudo em menos de dois segundos. Quando uma dessas peças falha, outra compensa. A dor aparece na peça que compensou, não na que falhou — e é por isso que tratar apenas onde dói traz alívio temporário.",
+    "paragraph2": "O meu trabalho começa por identificar qual é a peça em falta no seu caso concreto. A partir daí, o tratamento manual resolve o que está instalado e o programa de exercício garante que não volta. Não trabalho com protocolos genéricos: dois jogadores com a mesma dor lombar raramente têm a mesma causa.",
+    "credentialsTitle": "Formação e experiência",
+    "credentials": {
+      "degree": "Licenciatura em Fisioterapia",
+      "tpi": "Certificação TPI — Titleist Performance Institute",
+      "sports": "Pós-graduação em Fisioterapia Desportiva",
+      "manualTherapy": "Formação avançada em Terapia Manual",
+      "players": "Acompanhamento de jogadores amadores e federados"
+    },
+    "note": "As credenciais acima são exemplos e devem ser substituídas pelas qualificações reais."
+  },
+
+  "services": {
+    "eyebrow": "Serviços",
+    "title": "O que trato",
+    "description": "Cada consulta parte da mesma pergunta: o que no seu corpo está a limitar o seu swing, e o que é consequência disso.",
+    "durationLabel": "{minutes} min",
+    "featuredLabel": "Comece por aqui",
+    "items": {
+      "swingAssessment": {
+        "title": "Avaliação biomecânica do swing",
+        "description": "Análise em vídeo do seu swing cruzada com testes de mobilidade, força e controlo motor. No fim sabe exatamente que restrição física está a limitar a sua rotação — e o plano para a resolver."
+      },
+      "lowBack": {
+        "title": "Dor lombar do golfista",
+        "description": "A queixa mais comum no golfe. Tratamento da dor instalada e correção do que a causou: falta de rotação torácica, anca rígida ou controlo abdominal insuficiente na fase de descida."
+      },
+      "golfersElbow": {
+        "title": "Cotovelo do golfista",
+        "description": "Epicondilite medial — dor na face interna do cotovelo, agravada no impacto. Tratamento do tendão e revisão do que sobrecarrega o antebraço, do grip à sequência de aceleração."
+      },
+      "shoulder": {
+        "title": "Ombro e coifa dos rotadores",
+        "description": "Dor no topo do backswing ou no final do follow-through. Recuperação da amplitude e da estabilidade escapular necessárias para o ombro trabalhar acima da linha do peito sem conflito."
+      },
+      "thoracicMobility": {
+        "title": "Mobilidade e rotação torácica",
+        "description": "Para quem não tem dor mas sente que o swing está travado. Programa focado em ganhar amplitude de rotação real — a base física de um backswing mais completo."
+      },
+      "returnToPlay": {
+        "title": "Regresso ao jogo",
+        "description": "Progressão estruturada do repouso ao campo, com critérios objetivos em cada etapa. Evita o erro mais frequente: voltar a jogar cedo e recaír na segunda ou terceira volta."
+      }
+    }
+  },
+
+  "benefits": {
+    "eyebrow": "Benefícios",
+    "title": "O que muda no seu jogo",
+    "description": "Não é fisioterapia genérica aplicada a quem joga golfe. É fisioterapia orientada ao gesto específico que lhe interessa.",
+    "items": {
+      "rotation": {
+        "title": "Mais rotação, mais distância",
+        "description": "Ganhar amplitude de rotação torácica alonga o arco do backswing. Mais arco produz mais velocidade de cabeça de taco com o mesmo esforço — distância que vem da mecânica, não de bater mais forte."
+      },
+      "painFree": {
+        "title": "Terminar a volta sem dor",
+        "description": "Tratar a causa e não apenas o sintoma significa que o buraco 15 se joga como o buraco 3. A diferença nota-se sobretudo no score da segunda metade da volta."
+      },
+      "prevention": {
+        "title": "Não voltar ao mesmo problema",
+        "description": "Cada tratamento termina com um programa de exercício específico para a restrição encontrada. É o que separa o alívio temporário da resolução — e evita a recaída em três meses."
+      },
+      "longevity": {
+        "title": "Continuar a jogar durante mais anos",
+        "description": "A maior parte de quem deixa o golfe deixa por dor, não por falta de vontade. Manter mobilidade e controlo é o que permite continuar a jogar aos 60 e aos 70 como se jogava aos 40."
+      }
+    }
+  },
+
+  "testimonials": {
+    "eyebrow": "Testemunhos",
+    "title": "O que dizem os jogadores",
+    "description": "Experiências de quem passou pelo consultório.",
+    "handicapLabel": "Handicap {handicap}",
+    "proLabel": "Profissional",
+    "disclaimer": "Os testemunhos apresentados são exemplos ilustrativos e serão substituídos por depoimentos reais, com autorização dos próprios.",
+    "items": {
+      "midHandicap": {
+        "quote": "Andei dois anos a tratar as costas sem resultado porque ninguém olhou para o meu swing. Na primeira consulta percebeu-se que o problema era a anca direita que não rodava. Seis semanas depois voltei a jogar 18 buracos seguidos.",
+        "name": "Ricardo M.",
+        "meta": "Lisboa"
+      },
+      "seniorPlayer": {
+        "quote": "Aos 58 anos tinha aceitado que jogar 9 buracos era o meu limite. O programa de mobilidade mudou isso. Não é só a dor que desapareceu — é a sensação de ter margem no swing outra vez.",
+        "name": "Helena S.",
+        "meta": "Cascais"
+      },
+      "clubPro": {
+        "quote": "Como profissional, o que valorizo é a especificidade. Explicações concretas sobre o que na minha mecânica estava a sobrecarregar o cotovelo, e um plano que consegui cumprir sem parar de dar aulas.",
+        "name": "James C.",
+        "meta": "Algarve"
+      }
+    }
+  },
+
+  "location": {
+    "eyebrow": "Localização",
+    "title": "O consultório",
+    "description": "Espaço dedicado, com marcação prévia e sem salas de espera cheias. Cada consulta tem tempo próprio.",
+    "addressTitle": "Endereço",
+    "hoursTitle": "Horário",
+    "contactTitle": "Contactos",
+    "directions": "Ver direções no Google Maps",
+    "closed": "Fechado",
+    "mapTitle": "Mapa da localização do consultório",
+    "mapPrivacyTitle": "Mapa do Google",
+    "mapPrivacyBody": "O mapa é carregado a partir dos servidores do Google, que pode registar o seu IP e definir cookies. Só carrega se pedir.",
+    "mapLoad": "Carregar o mapa",
+    "mapNote": "Ao carregar, aceita a partilha de dados com o Google."
+  },
+
+  "finalCta": {
+    "eyebrow": "Próximo passo",
+    "title": "A primeira consulta responde a uma pergunta: o que está a limitar o seu swing?",
+    "description": "Sessenta minutos de avaliação, análise do gesto e um plano concreto. Sem compromisso de tratamento no fim.",
+    "ctaPrimary": "Marcar avaliação",
+    "ctaSecondary": "Tenho uma dúvida",
+    "reassurance": "Resposta habitual em menos de 24 horas."
   },
 
   "footer": {
@@ -60,7 +194,7 @@
   },
 
   "preview": {
-    "badge": "Fase 0 — pré-visualização do sistema de design",
+    "badge": "Sistema de design",
     "title": "Escolha da paleta",
     "intro": "Abre o painel 🎨 no canto inferior direito para trocar de paleta, afinar cores e ver o contraste WCAG ao vivo. A escolha fica guardada no browser.",
     "placeholderNote": "Secção reservada. O conteúdo real entra na Fase 1.",
@@ -85,5 +219,10 @@
     "toastBody": "Respondo habitualmente em menos de 24 horas.",
     "loading": "A carregar",
     "disabled": "Indisponível"
+  },
+
+  "imagePlaceholder": {
+    "label": "Imagem a substituir",
+    "hint": "Recomendado: {width}×{height} px"
   }
 }
