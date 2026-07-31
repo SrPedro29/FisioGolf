@@ -30,8 +30,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Ficheiros de ambiente.
+#
+# Regra geral: NADA que comece por .env entra no repositório — é onde vivem as
+# chaves de API e os segredos.
 .env*
+
+# Exceção: o .env.example é o MODELO e tem de ser versionado. Sem ele, quem
+# clonar o repositório não sabe que variáveis a aplicação precisa.
+#
+# Nunca escrevas valores reais neste ficheiro — só nomes, comentários e
+# exemplos. Os valores vão para o .env.local, que continua ignorado pela regra
+# acima.
+!.env.example
 
 # vercel
 .vercel

@@ -166,6 +166,67 @@
     "reassurance": "Usually answered within 24 hours."
   },
 
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "A question before you book?",
+    "description": "Describe your situation and I will reply personally. If you prefer, call directly — it is often quicker.",
+    "formTitle": "Send a message",
+    "formSubtitle": "The more detail you give about the pain and your game, the more useful the reply will be.",
+
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+351 910 000 000",
+    "phoneHelp": "Optional. Only used if you would rather I call you back.",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "e.g. low back pain after playing",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Where it hurts, how long for, and what you feel during the swing...",
+    "messageHelp": "Minimum {min} characters. Include how long you have had the problem.",
+    "consentLabel": "I consent to my data being processed in order to reply to this enquiry.",
+    "submit": "Send message",
+    "responseTime": "Usually answered within 24 hours.",
+
+    "directTitle": "Direct contact",
+    "directBody": "If you would rather talk than write, or it is urgent:",
+    "hoursTitle": "Opening hours",
+    "closed": "Closed",
+
+    "privacyTitle": "Your data",
+    "privacyBody": "The data you send is used solely to reply to your enquiry and is not shared with third parties. Your message may contain health information, which is treated as a special category under GDPR.",
+    "privacyLink": "Read the privacy policy",
+
+    "errors": {
+      "nameTooShort": "Please enter your name.",
+      "nameTooLong": "That name is too long.",
+      "emailInvalid": "Please enter a valid email address.",
+      "emailTooLong": "That email address is too long.",
+      "phoneInvalid": "Invalid phone number. Use digits, spaces and the country code only.",
+      "subjectTooLong": "That subject is too long.",
+      "messageTooShort": "Please describe your situation in a little more detail so I can help.",
+      "messageTooLong": "That message is too long.",
+      "consentRequired": "You need to consent to data processing before sending.",
+      "generic": "This field is not valid."
+    },
+
+    "status": {
+      "submitting": "Sending",
+      "successTitle": "Message sent",
+      "successBody": "I have received your enquiry and usually reply within 24 hours. A confirmation has also been sent to your email.",
+      "sendAnother": "Send another message",
+      "errorTitle": "Could not send",
+      "rateLimited": "You have sent several messages recently. Please try again in {minutes} minutes, or call directly.",
+      "error_validation": "Some fields need fixing. Check the messages above.",
+      "error_rateLimited": "You have sent several messages recently. Please wait a few minutes or call directly.",
+      "error_badRequest": "The request was rejected. Please reload the page and try again.",
+      "error_payloadTooLarge": "That message is too long. Please shorten it and try again.",
+      "error_emailFailed": "Sending failed on our side. Please try again shortly or call directly.",
+      "error_serverError": "Something unexpected went wrong. Please try again or call directly."
+    }
+  },
+
   "footer": {
     "tagline": "Physiotherapy built around the golf swing. Assessment, treatment and performance, in a dedicated clinic.",
     "navTitle": "Navigation",

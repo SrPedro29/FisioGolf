@@ -15,7 +15,8 @@
     "format": "prettier --write \"**/*.{ts,tsx,css,md,mjs,json}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,css,md,mjs,json}\"",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:contrast"
+    "check:messages": "node scripts/check-messages.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:contrast && npm run check:messages"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
@@ -36,6 +37,7 @@
     "react-dom": "19.2.4",
     "react-hook-form": "^7.83.0",
     "resend": "^6.18.1",
+    "server-only": "^0.0.1",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.6.0",
     "zod": "^4.4.3"

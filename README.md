@@ -2,7 +2,7 @@
 
 Landing page + sistema de agendamento para um fisioterapeuta especializado em jogadores de golfe em Portugal.
 
-**Estado: Fase 1 concluída** — base técnica, sistema de temas, i18n e landing page completa com conteúdo. O formulário de contacto e o agendamento entram nas fases seguintes (ver [Roadmap](#roadmap)).
+**Estado: Fase 2 concluída** — base técnica, sistema de temas, i18n, landing page completa e formulário de contacto end-to-end. Falta o agendamento (ver [Roadmap](#roadmap)).
 
 Toda a copy é de exemplo e há dados que **não podem ir para produção como estão** — ver [Conteúdo a substituir](#conteúdo-a-substituir-antes-de-publicar).
 
@@ -120,6 +120,52 @@ Os caminhos são traduzidos — `/agendamento` ↔ `/en/booking` — servidos pe
 
 O fuso está fixado em `Europe/Lisbon` em [`request.ts`](src/i18n/request.ts). Sem isso, um runtime serverless em UTC mostraria um slot das 09:00 como 08:00 no horário de verão.
 
+### Formulário de contacto
+
+`POST /api/contact` é a única rota dinâmica do site. Toda a lógica sensível vive
+lá; o formulário no browser não conhece nem uma chave.
+
+**Um schema, duas validações.** [`contact.ts`](src/lib/validation/contact.ts) é
+importado pelo cliente (resposta imediata) e pelo servidor (a única fronteira
+que conta). Não podem divergir. As mensagens de erro são **chaves de tradução**,
+não frases — o schema corre em dois idiomas e não pode conter texto.
+
+**Defesas, na ordem em que correm** (da mais barata para a mais cara):
+
+| #   | Camada                           | Falha com           | Nota                                                                  |
+| --- | -------------------------------- | ------------------- | --------------------------------------------------------------------- |
+| 1   | `Content-Type: application/json` | 400                 | Um `<form>` de outro site não consegue enviar JSON sem preflight CORS |
+| 2   | Origem = Host do pedido          | 400                 | Ver abaixo, sobre CSRF                                                |
+| 3   | Corpo ≤ 16 kB                    | 413                 | Medido antes do `JSON.parse`                                          |
+| 4   | JSON válido                      | 400                 |                                                                       |
+| 5   | Rate limit 3/10 min por IP       | 429 + `Retry-After` | Antes do Zod: um atacante em laço não merece o custo de validar       |
+| 6   | Validação Zod                    | 422 + `fieldErrors` | Devolve chaves, o cliente traduz                                      |
+| 7   | Honeypot                         | **200**             | Responde sucesso de propósito — ver abaixo                            |
+| 8   | Envio (Resend)                   | 502                 | A única operação que custa dinheiro                                   |
+
+**Porque não há token CSRF.** O CSRF explora credenciais que o browser envia
+sozinho: cookies de sessão. Este endpoint não tem sessão, não tem autenticação e
+não lê cookies — não há nada para montar, e um token protegeria contra nada. O
+problema real é outro site usar o nosso endpoint para gastar a nossa quota de
+email, e isso resolve-se comparando `Origin` com o `Host` do próprio pedido.
+
+**Porque o honeypot responde 200.** Um bot que receba erro aprende que foi
+detetado e ajusta-se. Um bot que receba sucesso continua a desperdiçar tempo
+contra um endpoint que descarta tudo. O campo é invisível e está fora da ordem de
+tabulação, pelo que um humano — incluindo quem usa leitor de ecrã — nunca lhe
+toca.
+
+**Privacidade nos logs.** O site recolhe nome, email, telefone e, na descrição
+das queixas, informação de saúde — categoria especial no RGPD (art. 9.º). O
+[`logger`](src/lib/logger.ts) regista **apenas** o tipo de evento, um id de
+pedido e um hash do IP. Nunca o conteúdo. Verificado: uma submissão completa não
+deixa uma única palavra de dados pessoais no log.
+
+> **Limitação assumida:** o rate limit é em memória, logo em serverless cada
+> instância tem a sua contagem. Não é um limite rigoroso — é atrito contra abuso
+> trivial. A interface `RateLimitStore` existe para trocar por Redis quando o
+> volume justificar, sem tocar nas rotas.
+
 ### Animação
 
 Divisão deliberada por tipo de gatilho:
@@ -201,15 +247,16 @@ Auditoria completa com leitor de ecrã e teclado fica para a Fase 4, quando houv
 
 ## Comandos
 
-| Comando                  | O que faz                                 |
-| ------------------------ | ----------------------------------------- |
-| `npm run dev`            | Servidor de desenvolvimento (Turbopack)   |
-| `npm run build`          | Build de produção                         |
-| `npm run check`          | typecheck + lint + formatação + contraste |
-| `npm run typecheck`      | `tsc --noEmit`                            |
-| `npm run lint`           | ESLint                                    |
-| `npm run format`         | Prettier (escreve)                        |
-| `npm run check:contrast` | Verifica WCAG AA em todas as paletas      |
+| Comando                  | O que faz                                             |
+| ------------------------ | ----------------------------------------------------- |
+| `npm run dev`            | Servidor de desenvolvimento (Turbopack)               |
+| `npm run build`          | Build de produção                                     |
+| `npm run check`          | typecheck + lint + formatação + contraste + traduções |
+| `npm run typecheck`      | `tsc --noEmit`                                        |
+| `npm run lint`           | ESLint                                                |
+| `npm run format`         | Prettier (escreve)                                    |
+| `npm run check:contrast` | Verifica WCAG AA em todas as paletas                  |
+| `npm run check:messages` | Compara chaves e marcadores entre pt e en             |
 
 Corre `npm run check` antes de cada commit.
 
@@ -219,10 +266,27 @@ Corre `npm run check` antes de cada commit.
 
 Ver [`.env.example`](.env.example) para a lista completa e comentada.
 
-| Variável                | Fase | Obrigatória | Notas                                   |
-| ----------------------- | ---- | ----------- | --------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`  | 0    | Sim         | Usada em metadata, OG, sitemap, JSON-LD |
-| `NEXT_PUBLIC_THEME_LAB` | 0    | Não         | `"true"` liga o painel de paletas       |
+| Variável                | Fase | Obrigatória       | Notas                                     |
+| ----------------------- | ---- | ----------------- | ----------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`  | 0    | Sim               | Usada em metadata, OG, sitemap, JSON-LD   |
+| `NEXT_PUBLIC_THEME_LAB` | 0    | Não               | `"true"` liga o painel de paletas         |
+| `RESEND_API_KEY`        | 2    | Para enviar email | Permissão "Sending access" basta          |
+| `CONTACT_FROM_EMAIL`    | 2    | Para enviar email | Domínio tem de estar verificado no Resend |
+| `CONTACT_TO_EMAIL`      | 2    | Para enviar email | Caixa de correio do fisioterapeuta        |
+| `ALLOWED_ORIGINS`       | 2    | Não               | Só se um proxy alterar o Host             |
+
+**Separação de segredos por construção.** [`env.ts`](src/lib/env.ts) só tem
+variáveis `NEXT_PUBLIC_` e é seguro em qualquer sítio.
+[`env.server.ts`](src/lib/env.server.ts) começa com `import "server-only"`: se
+algum Client Component o importar, mesmo através de três camadas, **o build
+falha**. Não é convenção — é impossibilidade.
+
+A validação dos segredos é **preguiçosa**: `npm run build` funciona sem eles, o
+que permite ao CI compilar sem credenciais de produção. Só falham quando um
+pedido tenta enviar um email, e a mensagem diz qual falta.
+
+O setup do Resend, passo a passo, está comentado no
+[`.env.example`](.env.example).
 
 ---
 
@@ -251,7 +315,7 @@ Ao atualizar o Next, revê estes overrides — quando o upstream incluir as vers
 - [x] **Fase 0** — Scaffold, sistema de temas, i18n, primitivos base
 - [x] **Fase 1** — Secções da landing: Hero, Sobre, Serviços, Benefícios, Localização com mapa, CTAs
       (testemunhos construídos mas desativados — ver acima)
-- [ ] **Fase 2** — Contacto: Zod, Route Handler, Resend, rate limiting, honeypot
+- [x] **Fase 2** — Contacto: Zod partilhado, Route Handler, Resend, rate limiting, honeypot, origem
 - [ ] **Fase 3** — Agendamento: Google Calendar via Service Account, geração de slots, tratamento de conflitos
 - [ ] **Fase 4** — SEO (JSON-LD, sitemap, OG images), CSP com nonce, auditoria de acessibilidade
 

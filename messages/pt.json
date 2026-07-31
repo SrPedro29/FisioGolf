@@ -166,6 +166,67 @@
     "reassurance": "Resposta habitual em menos de 24 horas."
   },
 
+  "contact": {
+    "eyebrow": "Falar comigo",
+    "title": "Tem uma dúvida antes de marcar?",
+    "description": "Descreva a sua situação e respondo pessoalmente. Se preferir, ligue diretamente — muitas vezes é mais rápido.",
+    "formTitle": "Enviar mensagem",
+    "formSubtitle": "Quanto mais detalhe der sobre a dor e o seu jogo, mais útil será a resposta.",
+
+    "nameLabel": "Nome",
+    "namePlaceholder": "O seu nome",
+    "emailLabel": "Email",
+    "emailPlaceholder": "o.seu.email@exemplo.pt",
+    "phoneLabel": "Telefone",
+    "phonePlaceholder": "+351 910 000 000",
+    "phoneHelp": "Opcional. Só o uso se preferir que ligue de volta.",
+    "subjectLabel": "Assunto",
+    "subjectPlaceholder": "Ex.: dor lombar depois de jogar",
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Onde dói, há quanto tempo, e o que sente durante o swing...",
+    "messageHelp": "Mínimo {min} caracteres. Inclua há quanto tempo tem a queixa.",
+    "consentLabel": "Autorizo o tratamento dos dados enviados para efeitos de resposta a este contacto.",
+    "submit": "Enviar mensagem",
+    "responseTime": "Resposta habitual em menos de 24 horas.",
+
+    "directTitle": "Contacto direto",
+    "directBody": "Se preferir falar em vez de escrever, ou se for urgente:",
+    "hoursTitle": "Horário",
+    "closed": "Fechado",
+
+    "privacyTitle": "Os seus dados",
+    "privacyBody": "Os dados que enviar são usados apenas para responder ao seu contacto e não são partilhados com terceiros. A mensagem pode conter informação de saúde, tratada como categoria especial ao abrigo do RGPD.",
+    "privacyLink": "Ler a política de privacidade",
+
+    "errors": {
+      "nameTooShort": "Indique o seu nome.",
+      "nameTooLong": "O nome é demasiado longo.",
+      "emailInvalid": "Introduza um endereço de email válido.",
+      "emailTooLong": "O endereço de email é demasiado longo.",
+      "phoneInvalid": "Número de telefone inválido. Use apenas dígitos, espaços e o indicativo.",
+      "subjectTooLong": "O assunto é demasiado longo.",
+      "messageTooShort": "Descreva um pouco mais a sua situação para poder ajudar.",
+      "messageTooLong": "A mensagem é demasiado longa.",
+      "consentRequired": "É necessário autorizar o tratamento dos dados para enviar.",
+      "generic": "Este campo não é válido."
+    },
+
+    "status": {
+      "submitting": "A enviar",
+      "successTitle": "Mensagem enviada",
+      "successBody": "Recebi o seu contacto e respondo normalmente em menos de 24 horas. Enviei-lhe também uma confirmação por email.",
+      "sendAnother": "Enviar outra mensagem",
+      "errorTitle": "Não foi possível enviar",
+      "rateLimited": "Já enviou várias mensagens há pouco. Tente novamente dentro de {minutes} minutos, ou ligue diretamente.",
+      "error_validation": "Há campos por corrigir. Verifique as mensagens acima.",
+      "error_rateLimited": "Já enviou várias mensagens há pouco. Aguarde uns minutos ou ligue diretamente.",
+      "error_badRequest": "O pedido foi recusado. Recarregue a página e tente novamente.",
+      "error_payloadTooLarge": "A mensagem é demasiado longa. Reduza o texto e tente de novo.",
+      "error_emailFailed": "O envio falhou do nosso lado. Tente novamente daqui a pouco ou ligue diretamente.",
+      "error_serverError": "Ocorreu um erro inesperado. Tente novamente ou ligue diretamente."
+    }
+  },
+
   "footer": {
     "tagline": "Fisioterapia orientada ao gesto do golfe. Avaliação, tratamento e performance, num consultório dedicado.",
     "navTitle": "Navegação",
