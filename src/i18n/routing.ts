@@ -56,6 +56,9 @@ export const routing = defineRouting({
     /* Página interna de referência do sistema de design. Igual nos dois
        idiomas porque não é conteúdo público (está marcada noindex). */
     "/design": "/design",
+    /* Página de confirmação de marcações. Só o fisioterapeuta lá chega, a
+       partir de um link no email — sempre em português, sem tradução. */
+    "/gestao-marcacao": "/gestao-marcacao",
   },
 });
 

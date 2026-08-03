@@ -81,6 +81,44 @@ export const site = {
   /** Duração padrão de uma consulta, em minutos. */
   sessionDurationMinutes: 60,
 
+  /**
+   * REGRAS DE AGENDAMENTO (Fase 3).
+   *
+   * Ajusta estes valores à realidade do consultório — mudam o comportamento do
+   * gerador de slots sem tocar em código.
+   */
+  booking: {
+    /**
+     * De quanto em quanto tempo começa um slot, em minutos.
+     *
+     * Não confundir com a duração. Com duração 60 e intervalo 30, os slots são
+     * 09:00, 09:30, 10:00... e cada um ocupa uma hora. Intervalo igual à duração
+     * dá horas certas e menos escolha; intervalo menor dá mais opções ao
+     * visitante mas fragmenta a agenda.
+     */
+    slotIntervalMinutes: 30,
+
+    /**
+     * Antecedência mínima, em horas.
+     *
+     * Impede que alguém marque para daqui a dez minutos, quando o
+     * fisioterapeuta já está com outro doente e não vai ver o email a tempo.
+     */
+    minLeadHours: 12,
+
+    /**
+     * Horizonte máximo, em dias. Marcações para daqui a três meses raramente se
+     * cumprem e entopem a agenda.
+     */
+    maxAdvanceDays: 30,
+
+    /**
+     * Intervalo obrigatório antes e depois de cada compromisso já existente,
+     * em minutos. Dá tempo para notas, limpeza e o doente anterior sair.
+     */
+    bufferMinutes: 15,
+  },
+
   /* --- Redes sociais (string vazia esconde o ícone) ---------------------- */
 
   social: {

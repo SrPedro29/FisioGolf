@@ -2,7 +2,7 @@
 
 Landing page + sistema de agendamento para um fisioterapeuta especializado em jogadores de golfe em Portugal.
 
-**Estado: Fase 2 concluída** — base técnica, sistema de temas, i18n, landing page completa e formulário de contacto end-to-end. Falta o agendamento (ver [Roadmap](#roadmap)).
+**Estado: Fase 3.5 concluída** — base técnica, temas, i18n, landing, contacto, agendamento com Google Calendar e fluxo de confirmação. Falta a Fase 4 (SEO, CSP, auditoria de acessibilidade).
 
 Toda a copy é de exemplo e há dados que **não podem ir para produção como estão** — ver [Conteúdo a substituir](#conteúdo-a-substituir-antes-de-publicar).
 
@@ -166,6 +166,201 @@ deixa uma única palavra de dados pessoais no log.
 > trivial. A interface `RateLimitStore` existe para trocar por Redis quando o
 > volume justificar, sem tocar nas rotas.
 
+### Agendamento
+
+Duas rotas: `GET /api/booking/availability` (horários livres) e `POST /api/booking`
+(criar pedido). O núcleo é o [motor de slots](src/lib/booking/slots.ts) — puro,
+sem rede, e por isso testável.
+
+**O fuso horário é o inimigo.** O horário do consultório é _hora de parede_
+("abre às 09:00"); o Google Calendar guarda _instantes_. A conversão muda ao
+longo do ano:
+
+```
+09:00 em Lisboa a 15 de janeiro  =  09:00 UTC   (inverno, UTC+0)
+09:00 em Lisboa a 16 de julho    =  08:00 UTC   (verão,  UTC+1)
+```
+
+Somar milissegundos a partir da meia-noite parte nas semanas de mudança de hora
+e produz consultas com uma hora de desvio — um erro invisível na interface, que
+só aparece quando alguém chega à porta errada. Por isso **cada slot é construído
+a partir da sua própria hora de parede**, e `npm run check:slots` fixa o
+comportamento nas duas fronteiras de DST (37 verificações).
+
+**A interface é um calendário mensal**
+([`booking-calendar.tsx`](src/components/booking/booking-calendar.tsx)), e não
+uma lista dos dias com vaga. A lista era mais compacta e dava uma impressão
+errada: quem visse cinco cartões concluía que o consultório abria cinco dias e
+mais nada, porque um sábado fechado e uma quinta cheia eram igualmente
+invisíveis. A grelha mostra o mês inteiro e distingue os três casos — com
+vagas, sem vagas, encerrado — com legenda.
+
+Consequência técnica: a página pede o **horizonte inteiro** (`maxAdvanceDays`,
+30 dias) de uma só vez, e o limite do `days` na rota subiu de 14 para esse
+valor. Não é uma concessão — uma consulta ao `freeBusy` custa o mesmo a cobrir
+14 dias ou 30, e o limite antigo obrigava a **três** chamadas ao Google para
+preencher a mesma grelha.
+
+> A aritmética do calendário é feita toda em **UTC** (`Date.UTC`, formatação com
+> `timeZone: "UTC"`). Ali "5 de agosto" é uma quadrícula, não um instante;
+> passá-la pelo fuso do browser só criaria oportunidades de errar por um dia. A
+> conversão para instantes reais acontece no motor de slots, que sabe fazê-la.
+
+**Prevenção de marcação dupla**, em camadas:
+
+1. o `freeBusy` é reconsultado **imediatamente antes** de criar o evento;
+2. `isSlotStillValid` reconstrói os slots legítimos do dia e confirma que o
+   instante pedido é um deles — rejeitando de uma vez horários fora de horas,
+   desalinhados da grelha, em dias fechados ou dentro da antecedência mínima;
+3. o evento entra como `tentative`, ocupando o horário de imediato.
+
+> **Corrida residual assumida.** A API do Google não oferece criação
+> condicional, logo dois pedidos simultâneos podem, em teoria, passar ambos. O
+> volume de um consultório individual e a confirmação humana tornam isso
+> tolerável. Com base de dados, o caminho é gravar numa transação com restrição
+> de unicidade sobre o instante e só depois espelhar no Calendar.
+
+**Duas armadilhas da Service Account**, ambas tratadas no código:
+
+| Sintoma                                    | Causa real                                                                    |
+| ------------------------------------------ | ----------------------------------------------------------------------------- |
+| `404 notFound`                             | O calendário não foi partilhado com a conta de serviço (não é inexistente)    |
+| `Service accounts cannot invite attendees` | Sem Domain-Wide Delegation não há `attendees` — os contactos vão na descrição |
+
+**A descrição do evento é HTML**, não texto: `\n` é ignorado pelo Google. O nome
+e as notas são escapados antes de entrar — é o único sítio do projeto onde
+construímos HTML à mão, e um `<a href>` numa nota transformaria a agenda num
+vetor de phishing contra o próprio fisioterapeuta.
+
+> **O fuso do calendário tem de ser Europe/Lisbon.** Os eventos são gravados no
+> instante certo, mas o Google Calendar _mostra_ tudo no fuso configurado no
+> calendário. Com ele em `America/Recife`, uma consulta das 09:00 aparecia como
+> 05:00. Nada falha — só alguém lê mal. O `npm run check:google` verifica isto.
+
+### Confirmação de marcações
+
+O email que o fisioterapeuta recebe traz um botão **"Confirmar ou recusar"**.
+Leva a `/gestao-marcacao?token=…`, onde ele vê os detalhes e decide. Confirmar
+altera o evento no calendário **e** envia o email ao doente; recusar avisa-o
+também e **bloqueia o horário**.
+
+**Porque não dois links diretos no email.** Seriam GET, e um GET que altera a
+agenda é perigoso: scanners de segurança de email e o prefetch de alguns
+clientes abrem links automaticamente — confirmariam marcações sem ninguém ter
+clicado. O link do email só **lê**; a decisão é um POST feito por uma pessoa,
+através de uma Server Action que também funciona sem JavaScript.
+
+**Porque o botão existe.** A primeira versão do email dizia "altere o estado do
+evento para «Confirmado»" — instrução **não executável**: a interface do Google
+Calendar não expõe controlo para mudar o `status` de um evento sem convidados. É
+também por isso que confirmar **retira o `[Pedido]` do título**: o `status` é
+invisível na interface, o título não.
+
+**O token** é um HMAC-SHA256 sobre `{eventId, exp}`, com comparação em tempo
+constante ([`token.ts`](src/lib/booking/token.ts)). Não é cifrado — só leva o id
+do evento, nunca dados do doente. Expira em 45 dias.
+
+#### Os três estados do evento
+
+Decidir reescreve **quatro** coisas, porque o `status` da API é invisível na
+interface do Google Calendar:
+
+|           | Pendente               | Confirmada                | Bloqueado               |
+| --------- | ---------------------- | ------------------------- | ----------------------- |
+| Título    | `[Pendente] Nome`      | `[Confirmada] Nome`       | `[Bloqueado] Nome`      |
+| Cor       | amarelo (`colorId: 5`) | verde (`colorId: 10`)     | cinzento (`colorId: 8`) |
+| Cabeçalho | PEDIDO DE MARCAÇÃO     | CONSULTA CONFIRMADA       | HORÁRIO BLOQUEADO       |
+| Rodapé    | "use o botão no email" | "o doente já foi avisado" | "para reabrir, apague"  |
+
+A primeira versão só mexia no título, e o corpo continuava a pedir uma
+confirmação já feita — enganador para quem abrisse o evento dias depois.
+
+#### Recusar bloqueia, não apaga
+
+Recusar **apagava** o evento, o que devolvia o horário à lista de vagas do site.
+Mas quem recusa recusa quase sempre por não poder estar ali — e o horário
+reaberto era logo pedido pela pessoa seguinte, que teria de ser recusada
+outra vez. Um ciclo, com trabalho a mais para o fisioterapeuta e uma promessa
+falsa para cada doente.
+
+Hoje o evento **fica**, como `[Bloqueado]`. Continua a ocupar o `freeBusy`, logo
+o horário desaparece do site. **Para o reabrir basta apagar o evento no Google
+Calendar** — a instrução está escrita no corpo do próprio evento.
+
+Ao bloquear, o email, o telefone e as notas clínicas do doente recusado são
+**apagados** das propriedades do evento (na API do Google, atribuir `null` a uma
+propriedade estendida remove-a). Deixam de ter finalidade e não devem ficar
+numa agenda indefinidamente. Fica só o **nome**, para o fisioterapeuta perceber
+daqui a duas semanas porque é que aquela quinta às 15:00 está bloqueada.
+
+> **O estado é guardado explicitamente** (`fisiogolf_state`), e não inferido. O
+> `status` da API só distingue `tentative` de `confirmed`, e um bloqueio tem de
+> ser `confirmed` para ocupar o `freeBusy` sem ser uma marcação confirmada.
+> Ler o estado do título seria frágil pela mesma razão que ler os dados do
+> doente da descrição era.
+>
+> É também o que impede um clique tardio: o token dura 45 dias, e sem o estado
+> um "Confirmar" num email antigo ressuscitaria uma marcação já recusada,
+> mandando ao doente a confirmação de uma consulta que lhe tinha sido negada.
+
+#### Metadados em `extendedProperties`
+
+Os dados do doente vivem em
+[`extendedProperties.private`](src/lib/booking/event-content.ts) do evento:
+pares chave/valor **invisíveis na interface** e intocáveis por quem edite o
+evento à mão.
+
+Substituíram a leitura da descrição por expressões regulares, que era frágil por
+natureza — bastava editar o texto do evento para a confirmação deixar de
+encontrar o email. E resolveram um bug que o regex nunca poderia resolver: **o
+idioma do doente não existia na descrição**, pelo que quem marcasse em inglês
+recebia o recibo em inglês e a confirmação em português.
+
+As **notas do doente** também lá estão, porque confirmar reescreve a descrição —
+sem isso, confirmar apagaria a descrição da queixa. É informação clínica.
+
+> O parse por regex sobrevive apenas como recurso para marcações criadas antes
+> desta versão. Pode desaparecer quando não houver nenhuma por confirmar.
+
+### Convite na agenda do doente (.ics)
+
+O email de **confirmação** leva um anexo `consulta.ics`. O Google Calendar, o
+Apple Calendar e o Outlook sabem abri-lo, e o evento passa a existir na agenda
+do próprio doente.
+
+**Porque não um convite do Google.** Uma Service Account não pode adicionar
+`attendees` sem _Domain-Wide Delegation_ (exige Workspace e um administrador).
+O `.ics` chega ao mesmo resultado e dá-nos controlo total sobre o que fica
+visível.
+
+O ficheiro **não contém** `ORGANIZER`, `ATTENDEE`, o id do calendário nem o
+email da conta de serviço — nada sobre a agenda do consultório. Só quando, onde,
+quanto tempo e como remarcar. O título é o serviço, não "Consulta com Fulano":
+a agenda pessoal do doente pode estar partilhada com família.
+
+Só vai na confirmação, nunca no pedido — pôr na agenda de alguém uma consulta
+que ainda pode ser recusada seria pior do que não pôr nada.
+
+> Detalhes do [RFC 5545](src/lib/booking/ics.ts) que não são opcionais: CRLF em
+> todas as linhas, dobra aos 75 **octetos** (não caracteres — "ã" ocupa dois
+> bytes), vírgulas escapadas, e datas em UTC para evitar um bloco `VTIMEZONE`.
+> Clientes de calendário rejeitam ficheiros que os ignorem.
+
+### Idioma dos emails
+
+| Destinatário   | Idioma         | Porquê                                                                                                                                     |
+| -------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fisioterapeuta | **sempre pt**  | É ferramenta de trabalho — uma agenda com metade dos eventos em inglês é fonte de erro                                                     |
+| Doente         | o da navegação | Vai no corpo do pedido, não inferido de `Accept-Language`: alguém com o Windows em português a ler o site em inglês deve receber em inglês |
+
+O texto dos emails ao doente vive em `messages/*.json` sob `emails.*`. O email
+ao fisioterapeuta é o único com texto escrito no componente — por ser sempre a
+mesma língua.
+
+> **Lacuna conhecida:** os emails de confirmação/recusa saem sempre em
+> português, porque o idioma escolhido pelo doente não fica guardado em lado
+> nenhum. Resolve-se com base de dados.
+
 ### Animação
 
 Divisão deliberada por tipo de gatilho:
@@ -247,16 +442,16 @@ Auditoria completa com leitor de ecrã e teclado fica para a Fase 4, quando houv
 
 ## Comandos
 
-| Comando                  | O que faz                                             |
-| ------------------------ | ----------------------------------------------------- |
-| `npm run dev`            | Servidor de desenvolvimento (Turbopack)               |
-| `npm run build`          | Build de produção                                     |
-| `npm run check`          | typecheck + lint + formatação + contraste + traduções |
-| `npm run typecheck`      | `tsc --noEmit`                                        |
-| `npm run lint`           | ESLint                                                |
-| `npm run format`         | Prettier (escreve)                                    |
-| `npm run check:contrast` | Verifica WCAG AA em todas as paletas                  |
-| `npm run check:messages` | Compara chaves e marcadores entre pt e en             |
+| Comando                  | O que faz                                                     |
+| ------------------------ | ------------------------------------------------------------- |
+| `npm run dev`            | Servidor de desenvolvimento (Turbopack)                       |
+| `npm run build`          | Build de produção                                             |
+| `npm run check`          | typecheck + lint + formatação + contraste + traduções + slots |
+| `npm run typecheck`      | `tsc --noEmit`                                                |
+| `npm run lint`           | ESLint                                                        |
+| `npm run format`         | Prettier (escreve)                                            |
+| `npm run check:contrast` | Verifica WCAG AA em todas as paletas                          |
+| `npm run check:messages` | Compara chaves e marcadores entre pt e en                     |
 
 Corre `npm run check` antes de cada commit.
 
@@ -316,7 +511,8 @@ Ao atualizar o Next, revê estes overrides — quando o upstream incluir as vers
 - [x] **Fase 1** — Secções da landing: Hero, Sobre, Serviços, Benefícios, Localização com mapa, CTAs
       (testemunhos construídos mas desativados — ver acima)
 - [x] **Fase 2** — Contacto: Zod partilhado, Route Handler, Resend, rate limiting, honeypot, origem
-- [ ] **Fase 3** — Agendamento: Google Calendar via Service Account, geração de slots, tratamento de conflitos
+- [x] **Fase 3** — Agendamento: Google Calendar via Service Account, motor de slots com DST, tratamento de conflitos
+- [x] **Fase 3.5** — Confirmação por link assinado + emails do doente no idioma da navegação
 - [ ] **Fase 4** — SEO (JSON-LD, sitemap, OG images), CSP com nonce, auditoria de acessibilidade
 
 ### Melhorias futuras (fora do âmbito atual)

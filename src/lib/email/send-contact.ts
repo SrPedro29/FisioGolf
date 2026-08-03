@@ -6,7 +6,7 @@ import type { ReactElement } from "react";
 import { ContactNotificationEmail } from "@/lib/email/templates/contact-notification";
 import { ContactReceiptEmail } from "@/lib/email/templates/contact-receipt";
 import { resendClient } from "@/lib/email/client";
-import { serverEnv } from "@/lib/env.server";
+import { emailEnv } from "@/lib/env.server";
 import { logger } from "@/lib/logger";
 import { normalizeMultiline, toEmailHeaderValue } from "@/lib/sanitize";
 import { site } from "@/content/site";
@@ -70,7 +70,7 @@ export async function sendContactEmails(
   input: ContactInput,
   meta: { requestId: string },
 ): Promise<SendContactResult> {
-  const env = serverEnv();
+  const env = emailEnv();
   const resend = resendClient();
 
   /*

@@ -2,7 +2,7 @@ import "server-only";
 
 import { Resend } from "resend";
 
-import { serverEnv } from "@/lib/env.server";
+import { emailEnv } from "@/lib/env.server";
 
 /**
  * Cliente Resend, criado à primeira utilização.
@@ -17,7 +17,7 @@ let client: Resend | null = null;
 
 export function resendClient(): Resend {
   if (!client) {
-    client = new Resend(serverEnv().RESEND_API_KEY);
+    client = new Resend(emailEnv().RESEND_API_KEY);
   }
   return client;
 }
