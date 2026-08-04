@@ -38,8 +38,49 @@ const publicEnvSchema = z.object({
  * `process.env.NEXT_PUBLIC_X` no momento do build. Um acesso dinâmico
  * (`process.env[key]`) não é substituído e resultaria em `undefined`.
  */
+/**
+ * URL do site, com recurso automático nas PRÉ-VISUALIZAÇÕES da Vercel.
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ * O PROBLEMA QUE ISTO RESOLVE
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * Cada pré-visualização tem um URL próprio, gerado no momento
+ * (`fisio-golf-kt6ohcjdz-…vercel.app`). Não há valor fixo para escrever nas
+ * definições do projeto: qualquer um que se escolha estará errado no deploy
+ * seguinte.
+ *
+ * A Vercel expõe esse URL em `VERCEL_URL` durante o build, o que torna as
+ * pré-visualizações auto-configuráveis — os links dos emails passam a apontar
+ * para a própria pré-visualização, que é o comportamento útil.
+ *
+ * PRODUÇÃO NÃO ENTRA NESTE RECURSO, DE PROPÓSITO. Em produção, `VERCEL_URL` é o
+ * URL IMUTÁVEL daquele deployment, e não o domínio estável do site. Usá-lo
+ * meteria endereços descartáveis no sitemap, nos canónicos e nos emails — cada
+ * publicação mudaria a identidade do site aos olhos do Google. Em produção o
+ * domínio tem de ser dito explicitamente, e a verificação mais abaixo garante-o.
+ *
+ * NOTA: `VERCEL_URL` não tem prefixo `NEXT_PUBLIC_`, logo só existe no servidor.
+ * É seguro porque `NEXT_PUBLIC_SITE_URL` é lido apenas em código de servidor
+ * (metadata, sitemap, robots, JSON-LD e o link de gestão nos emails). Se algum
+ * dia for preciso no browser, este recurso tem de ser repensado — no cliente
+ * cairia no valor por omissão sem dizer nada.
+ */
+function resolveSiteUrl(): string | undefined {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit;
+
+  const vercelEnv = process.env.VERCEL_ENV;
+  if (vercelEnv && vercelEnv !== "production" && process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+
+  /* Sem recurso: deixa o `.default()` do schema tratar (desenvolvimento local). */
+  return undefined;
+}
+
 const parsed = publicEnvSchema.safeParse({
-  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  NEXT_PUBLIC_SITE_URL: resolveSiteUrl(),
   NEXT_PUBLIC_THEME_LAB: process.env.NEXT_PUBLIC_THEME_LAB,
 });
 
@@ -88,14 +129,21 @@ export type PublicEnv = typeof env;
  * o sítio onde isto tem de falhar é o build, não o ecrã do visitante.
  */
 if (process.env.VERCEL && env.NEXT_PUBLIC_SITE_URL.includes("localhost")) {
+  const vercelEnv = process.env.VERCEL_ENV ?? "desconhecido";
+
   throw new Error(
-    "NEXT_PUBLIC_SITE_URL não está definida neste ambiente da Vercel, e o valor por " +
-      "omissão (http://localhost:3000) foi usado.\n\n" +
+    `NEXT_PUBLIC_SITE_URL não está definida no ambiente "${vercelEnv}" da Vercel, e o ` +
+      "valor por omissão (http://localhost:3000) foi usado.\n\n" +
       "Isto produziria links de confirmação para localhost nos emails, e URLs " +
       "inválidos no sitemap e no JSON-LD.\n\n" +
-      "Define NEXT_PUBLIC_SITE_URL nas variáveis de ambiente do projeto, para ESTE " +
-      "ambiente (Production e/ou Preview), com o domínio real em https:// e sem " +
-      "barra final. Depois faz redeploy — as variáveis NEXT_PUBLIC_* são embutidas " +
-      "durante o build e não se aplicam a deployments já feitos.",
+      (vercelEnv === "production"
+        ? "Define NEXT_PUBLIC_SITE_URL para o ambiente Production, com o domínio real " +
+          "em https:// e SEM barra final. Depois faz redeploy — as variáveis " +
+          "NEXT_PUBLIC_* são embutidas durante o build e não se aplicam a deployments " +
+          "já feitos."
+        : "As pré-visualizações normalmente resolvem-se sozinhas a partir de VERCEL_URL. " +
+          "Como isso não aconteceu, confirma que 'Automatically expose System " +
+          "Environment Variables' está ligado nas definições do projeto — ou define " +
+          "NEXT_PUBLIC_SITE_URL também para este ambiente."),
   );
 }
