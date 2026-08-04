@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { BookingFlow } from "@/components/booking/booking-flow";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Section } from "@/components/ui/section";
 import { formattedAddress, site } from "@/content/site";
-import { Link } from "@/i18n/navigation";
+import { Link, getPathname } from "@/i18n/navigation";
 import { isLocale, locales } from "@/i18n/routing";
+import { breadcrumbsJsonLd } from "@/lib/seo/structured-data";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -44,9 +46,19 @@ export default async function BookingPage({ params }: PageProps) {
   if (isLocale(locale)) setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "booking" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
 
   return (
     <main id="conteudo" className="flex-1">
+      {isLocale(locale) && (
+        <JsonLd
+          data={breadcrumbsJsonLd([
+            { name: tNav("home"), path: getPathname({ href: "/", locale }) },
+            { name: t("eyebrow"), path: getPathname({ href: "/agendamento", locale }) },
+          ])}
+        />
+      )}
+
       <Section>
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-accent text-xs font-semibold tracking-widest uppercase">

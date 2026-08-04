@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ContactForm } from "@/components/forms/contact-form";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Section } from "@/components/ui/section";
 import { formattedAddress, site } from "@/content/site";
-import { Link } from "@/i18n/navigation";
+import { Link, getPathname } from "@/i18n/navigation";
 import { htmlLang, isLocale, locales } from "@/i18n/routing";
 import { formatOpeningHours } from "@/lib/format/hours";
+import { breadcrumbsJsonLd } from "@/lib/seo/structured-data";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -48,12 +50,22 @@ export default async function ContactPage({ params }: PageProps) {
   if (isLocale(locale)) setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "contact" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
 
   const intlLocale = isLocale(locale) ? htmlLang[locale] : "pt-PT";
   const hours = formatOpeningHours(intlLocale, t("closed"));
 
   return (
     <main id="conteudo" className="flex-1">
+      {isLocale(locale) && (
+        <JsonLd
+          data={breadcrumbsJsonLd([
+            { name: tNav("home"), path: getPathname({ href: "/", locale }) },
+            { name: t("eyebrow"), path: getPathname({ href: "/contacto", locale }) },
+          ])}
+        />
+      )}
+
       <Section>
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-accent text-xs font-semibold tracking-widest uppercase">

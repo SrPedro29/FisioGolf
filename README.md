@@ -2,9 +2,9 @@
 
 Landing page + sistema de agendamento para um fisioterapeuta especializado em jogadores de golfe em Portugal.
 
-**Estado: Fase 3.5 concluída** — base técnica, temas, i18n, landing, contacto, agendamento com Google Calendar e fluxo de confirmação. Falta a Fase 4 (SEO, CSP, auditoria de acessibilidade).
+**Estado: funcionalmente completo.** Base técnica, temas, i18n, landing, contacto, agendamento com Google Calendar, fluxo de confirmação, SEO com dados estruturados, cabeçalhos de segurança e auditoria de acessibilidade.
 
-Toda a copy é de exemplo e há dados que **não podem ir para produção como estão** — ver [Conteúdo a substituir](#conteúdo-a-substituir-antes-de-publicar).
+Toda a copy é de exemplo e há dados que **não podem ir para produção como estão**. Corre `npm run check:content` — enumera tudo o que falta e recusa passar enquanto lá estiver. Ver [Conteúdo a substituir](#conteúdo-a-substituir-antes-de-publicar).
 
 ---
 
@@ -122,8 +122,8 @@ O fuso está fixado em `Europe/Lisbon` em [`request.ts`](src/i18n/request.ts). S
 
 ### Formulário de contacto
 
-`POST /api/contact` é a única rota dinâmica do site. Toda a lógica sensível vive
-lá; o formulário no browser não conhece nem uma chave.
+`POST /api/contact`. Toda a lógica sensível vive lá; o formulário no browser não
+conhece nem uma chave.
 
 **Um schema, duas validações.** [`contact.ts`](src/lib/validation/contact.ts) é
 importado pelo cliente (resposta imediata) e pelo servidor (a única fronteira
@@ -427,33 +427,177 @@ O que já está feito:
 - **`X-Powered-By` removido**, para não anunciar stack e versão.
 - **0 vulnerabilidades** em `npm audit` (ver [Dependências](#dependências)).
 
-Em falta (fases seguintes): CSP com nonce, HSTS, rate limiting, honeypot, sanitização de email.
+#### Content-Security-Policy: duas políticas, não uma
+
+A CSP mais forte usa um **nonce** — um valor aleatório por pedido que autoriza
+exatamente os scripts que nós emitimos. O problema é o que ela custa:
+
+> "When you use nonces in your CSP, all pages must be dynamically rendered.
+> Static optimization and ISR are disabled. Pages cannot be cached by CDNs."
+> — documentação do Next sobre CSP
+
+Um nonce muda a cada pedido, e uma página gerada no build não pode conter um
+valor que ainda não existe. Não há saída fácil: verificámos que o Next emite
+**seis scripts inline por página** com o payload RSC, e o conteúdo muda de
+página para página — não são hasháveis.
+
+Ou nonce, e adeus SSG. Ou `'unsafe-inline'`. Por isso cada política é aplicada
+onde faz sentido:
+
+| Rota               | `script-src`                        | Porquê                                                                            |
+| ------------------ | ----------------------------------- | --------------------------------------------------------------------------------- |
+| `/gestao-marcacao` | `'self' 'nonce-…' 'strict-dynamic'` | Já era dinâmica, e é a única que renderiza texto escrito por terceiros (o doente) |
+| tudo o resto       | `'self' 'unsafe-inline'`            | Estático, conteúdo próprio, sem sessão e sem nada refletido do visitante          |
+
+Em **ambas**, o resto é apertado: `frame-ancestors 'none'`, `object-src 'none'`,
+`base-uri 'self'`, `form-action 'self'`. `'unsafe-inline'` em `script-src`
+enfraquece uma linha de defesa; não abre as outras.
+
+Como o nonce chega à página: o Next lê-o do cabeçalho CSP do **pedido**, não da
+resposta. O `createMiddleware` do next-intl copia os cabeçalhos que recebe para o
+rewrite, pelo que basta entregar-lhe um pedido que já o traz — ver
+[`proxy.ts`](src/proxy.ts).
+
+> **O script do tema é autorizado por hash**, não pelo nonce. É um `<script>`
+> escrito à mão em `ThemeStyles`, fora do mecanismo automático do Next; dar-lhe o
+> nonce obrigaria a ler `headers()` no layout, o que tornaria dinâmicas **todas**
+> as páginas — precisamente o que esta política existe para evitar. O script é
+> gerado a partir de constantes do código, logo o hash nunca dessincroniza.
+
+Verificado no HTML produzido: 24 de 25 scripts com o nonce do cabeçalho, o 25.º
+é o do tema e o hash bate certo. O nonce muda a cada pedido.
+
+#### Restantes cabeçalhos
+
+`Strict-Transport-Security` (só em HTTPS, **sem `preload`** — inscrever o domínio
+na lista dos browsers é uma decisão do dono, não de um cabeçalho gerado),
+`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+`Referrer-Policy: strict-origin-when-cross-origin` — este último importa aqui em
+concreto, porque o caminho de `/gestao-marcacao?token=…` contém um token de
+autorização que não deve sair no cabeçalho `Referer` —, e uma
+`Permissions-Policy` que desliga câmara, microfone, localização, pagamentos e USB.
+
+As rotas `/api` ficam fora do proxy (ver o `matcher`): devolvem sempre JSON com
+`Content-Type` explícito e nunca HTML, pelo que não há documento onde uma CSP se
+aplique.
 
 ### Acessibilidade
 
 Alvo: **WCAG 2.1 AA**.
 
-- Contraste verificado por script (`npm run check:contrast`), não por opinião — falha se uma paleta descer abaixo do mínimo.
-- Skip link (2.4.1), `lang` correto por idioma (3.1.1), `:focus-visible` consistente (2.4.7), `prefers-reduced-motion` respeitado globalmente (2.3.3), alvos de toque de 44px (2.5.5).
+Duas verificações automáticas, ambas sobre resultados e não sobre intenções:
 
-Auditoria completa com leitor de ecrã e teclado fica para a Fase 4, quando houver formulários e navegação a testar.
+- `npm run check:contrast` — falha se alguma das 4 paletas descer abaixo do
+  mínimo de contraste;
+- `npm run check:a11y` — analisa o **HTML realmente produzido pelo build**, não o
+  JSX. A diferença já custou caro neste projeto: o `Reveal` renderizava conteúdo
+  invisível no servidor e ninguém deu por isso a ler o código.
+
+O que o `check:a11y` verifica, com a regra WCAG correspondente:
+
+| Regra                 | Verificação                                                               |
+| --------------------- | ------------------------------------------------------------------------- |
+| 1.1.1 Imagens         | todo o `<img>` tem `alt` (vazio é válido para decorativo)                 |
+| 1.3.1 Títulos         | exatamente um `<h1>`, nenhum título vazio                                 |
+| 2.4.3 Ordem de foco   | nenhum `tabindex` positivo                                                |
+| 3.1.1 Idioma          | `<html lang>` presente                                                    |
+| 3.3.2 Rótulos         | todo o campo tem `<label for>`, `aria-label` ou `aria-labelledby`         |
+| 4.1.1 Identificadores | nenhum `id` repetido                                                      |
+| 4.1.2 Nome acessível  | botões, ligações e iframes têm nome; nada focável dentro de `aria-hidden` |
+
+O cálculo do nome acessível ignora conteúdo marcado `aria-hidden` — é o caso dos
+ícones decorativos deste projeto, que não devem contribuir para o nome do botão
+que os contém.
+
+> O script foi validado ao contrário: injetámos as 9 violações que ele procura
+> num ficheiro do build e confirmámos que apanha todas. Um verificador que nunca
+> falha não prova nada.
+
+Além disso: skip link (2.4.1), `:focus-visible` consistente (2.4.7),
+`prefers-reduced-motion` respeitado globalmente (2.3.3), alvos de toque de 44 px
+(2.5.5).
+
+**O que continua por fazer à mão**, porque nenhuma máquina o faz: percorrer cada
+página só com Tab e confirmar que a ordem faz sentido; ouvir os formulários com
+NVDA ou VoiceOver; confirmar que cada `alt` _descreve_ a imagem em vez de a
+nomear.
+
+### SEO e dados estruturados
+
+- **JSON-LD `Physiotherapy`** na página inicial
+  ([`structured-data.ts`](src/lib/seo/structured-data.ts)) — morada, coordenadas,
+  horário, serviços traduzidos e uma `ReserveAction` que aponta para a marcação.
+  É o que decide se o consultório aparece nas pesquisas locais.
+- **Migalhas de pão** nas páginas interiores. Não têm componente visual: existem
+  para o Google mostrar `fisiogolf.pt › Marcar consulta` em vez do URL cru.
+- **`sitemap.xml`** gerado a partir dos `pathnames` do next-intl, com `hreflang`
+  por idioma. Nenhuma página `noindex` entra no sitemap — os dois sinais
+  contradizem-se e a Search Console reporta-o como erro.
+- **`robots.txt`** que **bloqueia tudo** fora de um domínio `https://`. Uma
+  pré-visualização da Vercel indexada compete com o domínio real e demora semanas
+  a sair do índice.
+- **Imagem Open Graph gerada no build**, uma por idioma, a ler as cores da paleta
+  ativa. É o cartão que aparece quando um doente manda o link a um colega de
+  clube.
+
+> **O que deliberadamente NÃO está no JSON-LD:** `aggregateRating`, `review`,
+> `hasCredential` e `priceRange`. Não há avaliações reais, as credenciais em
+> `content/credentials.ts` são de exemplo e não há preços publicados. Dados
+> estruturados são lidos por máquinas como **factos verificáveis** — publicar
+> valores inventados é despromoção no Google e, num negócio de saúde em Portugal,
+> contraordenação. Cada um entra no dia em que houver dados verdadeiros.
+
+### Página 404
+
+Vive em [`global-not-found.tsx`](src/app/global-not-found.tsx) e escreve o seu
+próprio `<html>`. Não é preferência — é a única opção neste projeto, e a
+documentação do Next aponta o caso por nome:
+
+> "`global-not-found.js` is useful when \[…\] your root layout is defined using
+> top-level dynamic segments (e.g. `app/[country]/layout.tsx`)."
+
+O `<html>` deste site vive em `app/[locale]/layout.tsx`, porque só lá se conhece
+o idioma. Um `not-found.tsx` normal não encontra `<html>` acima dele: **o Next
+devolvia 404 na mesma, sem erro nos registos, mas com o documento interno
+`__next_error__`** — sem estilos, sem tradução e sem `lang`. O conteúdo certo
+chegava a ser gerado, dentro do invólucro errado.
+
+O preço é não haver layout: sem Header nem Footer. Por isso os três caminhos que
+interessam estão no corpo — início, marcação e telefone. Quem chega a uma 404
+raramente quer explorar um menu, e com dores é provável que prefira ligar.
+
+O idioma vem do cookie `NEXT_LOCALE` e, na falta dele, do `Accept-Language`.
 
 ---
 
 ## Comandos
 
-| Comando                  | O que faz                                                     |
-| ------------------------ | ------------------------------------------------------------- |
-| `npm run dev`            | Servidor de desenvolvimento (Turbopack)                       |
-| `npm run build`          | Build de produção                                             |
-| `npm run check`          | typecheck + lint + formatação + contraste + traduções + slots |
-| `npm run typecheck`      | `tsc --noEmit`                                                |
-| `npm run lint`           | ESLint                                                        |
-| `npm run format`         | Prettier (escreve)                                            |
-| `npm run check:contrast` | Verifica WCAG AA em todas as paletas                          |
-| `npm run check:messages` | Compara chaves e marcadores entre pt e en                     |
+| Comando                  | O que faz                                                              |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `npm run dev`            | Servidor de desenvolvimento (Turbopack)                                |
+| `npm run build`          | Build de produção                                                      |
+| `npm run check`          | typecheck + lint + formatação + contraste + traduções + slots          |
+| `npm run typecheck`      | `tsc --noEmit`                                                         |
+| `npm run lint`           | ESLint                                                                 |
+| `npm run format`         | Prettier (escreve)                                                     |
+| `npm run check:contrast` | Verifica WCAG AA em todas as paletas                                   |
+| `npm run check:messages` | Compara chaves e marcadores entre pt e en                              |
+| `npm run check:slots`    | 37 verificações do motor de slots, incluindo as duas fronteiras de DST |
+| `npm run check:google`   | Diagnostica a ligação ao Google Calendar, camada a camada              |
+| `npm run check:a11y`     | Acessibilidade sobre o HTML do build (**exige `npm run build` antes**) |
+| `npm run check:content`  | **Antes de publicar.** Recusa valores de exemplo em produção           |
 
 Corre `npm run check` antes de cada commit.
+
+Os dois últimos ficam **fora** do `check` de propósito:
+
+- `check:a11y` precisa de um build feito, e obrigar a um build antes de cada
+  commit tornaria a verificação lenta o suficiente para se começar a saltá-la;
+- `check:content` falha por desenho enquanto houver placeholders — que é o
+  estado normal durante o desenvolvimento. Metê-lo no `check` deixaria tudo
+  vermelho e ensinaria a ignorar o vermelho, que é o pior resultado possível.
+
+`check:content` é uma **porta de publicação**, não um teste.
 
 ---
 
@@ -512,8 +656,48 @@ Ao atualizar o Next, revê estes overrides — quando o upstream incluir as vers
       (testemunhos construídos mas desativados — ver acima)
 - [x] **Fase 2** — Contacto: Zod partilhado, Route Handler, Resend, rate limiting, honeypot, origem
 - [x] **Fase 3** — Agendamento: Google Calendar via Service Account, motor de slots com DST, tratamento de conflitos
-- [x] **Fase 3.5** — Confirmação por link assinado + emails do doente no idioma da navegação
-- [ ] **Fase 4** — SEO (JSON-LD, sitemap, OG images), CSP com nonce, auditoria de acessibilidade
+- [x] **Fase 3.5** — Confirmação por link assinado, emails do doente no idioma da navegação, anexo `.ics`, calendário mensal, recusa que bloqueia o horário
+- [x] **Fase 4** — SEO (JSON-LD, sitemap, robots, imagens OG), CSP híbrida e cabeçalhos de segurança, 404 localizada, auditoria de acessibilidade automatizada
+
+### Variáveis a definir na Vercel
+
+Todas em **Production** (e, se usares pré-visualizações, também em **Preview**).
+A Fase 4 não acrescentou nenhuma variável nova — mas mudou o peso de duas.
+
+| Variável                       | Valor em produção                           |
+| ------------------------------ | ------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`         | `https://dominio-real.pt` (sem barra final) |
+| `NEXT_PUBLIC_THEME_LAB`        | `false`                                     |
+| `RESEND_API_KEY`               | chave do Resend                             |
+| `CONTACT_FROM_EMAIL`           | remetente no domínio verificado             |
+| `CONTACT_TO_EMAIL`             | caixa do fisioterapeuta                     |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | email da conta de serviço                   |
+| `GOOGLE_PRIVATE_KEY_BASE64`    | chave privada em base64                     |
+| `GOOGLE_CALENDAR_ID`           | id do calendário partilhado                 |
+| `BOOKING_TOKEN_SECRET`         | 32+ caracteres aleatórios                   |
+| `ALLOWED_ORIGINS`              | opcional, só para origens extra             |
+
+`VERCEL_ENV` é definida pela plataforma — não a acrescentes à mão.
+
+> **`NEXT_PUBLIC_SITE_URL` deixou de ser cosmética.** Passou a decidir os URLs
+> absolutos do sitemap, do JSON-LD e da imagem Open Graph, e o link de
+> confirmação que vai no email do fisioterapeuta. Errada, o Google indexa URLs
+> que não existem e o botão de confirmar aponta para o sítio errado.
+>
+> **Sem barra final.** O link de gestão é montado por concatenação de texto, e
+> uma barra a mais produz `//gestao-marcacao`.
+
+> **`NEXT_PUBLIC_THEME_LAB` tem de ficar `false`.** Com `true`, o painel de
+> paletas fica visível a qualquer visitante do site publicado.
+
+### Antes de publicar
+
+1. `npm run check:content` — substituir todos os valores de exemplo
+2. Escrever a política de privacidade (**obrigatória**: o site recolhe informação de saúde)
+3. `NEXT_PUBLIC_SITE_URL` com o domínio real em `https://`, `NEXT_PUBLIC_THEME_LAB=false`
+4. `BOOKING_TOKEN_SECRET` definido na Vercel
+5. `npm run check:google` contra o calendário de produção
+6. Auditoria manual com teclado e leitor de ecrã (ver [Acessibilidade](#acessibilidade))
 
 ### Melhorias futuras (fora do âmbito atual)
 

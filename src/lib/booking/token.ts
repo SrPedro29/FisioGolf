@@ -48,10 +48,28 @@ interface TokenPayload {
 /**
  * Validade dos links.
  *
- * 45 dias: cobre com folga o horizonte de marcação (30 dias) mais o tempo em
- * que ainda faz sentido mexer numa consulta já passada.
+ * ═══════════════════════════════════════════════════════════════════════════
+ * PORQUE 14 DIAS E NÃO 45
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * Este token vai numa QUERY STRING, e as query strings acabam em sítios que não
+ * controlamos: registos de acesso da plataforma, histórico do browser, e
+ * gateways de segurança de email que reescrevem e arquivam ligações. Quem leia
+ * um desses sítios fica com uma credencial que funciona.
+ *
+ * O que ela dá: ver o nome, o email e a hora da consulta de um doente, e — se o
+ * fisioterapeuta ainda não tiver decidido — tomar a decisão por ele.
+ *
+ * A janela de exposição é o único parâmetro que controlamos sem mudar o
+ * desenho, por isso está apertada ao que a decisão realmente precisa. 45 dias
+ * cobriam "o horizonte de marcação mais folga"; mas a decisão é tomada em
+ * horas, não em semanas, e um link que continua a abrir dados de um doente mês
+ * e meio depois é exposição sem contrapartida.
+ *
+ * Depois de expirar, a marcação gere-se na mesma diretamente no Google
+ * Calendar — a página de decisão é uma conveniência, não a única via.
  */
-const TOKEN_TTL_SECONDS = 45 * 24 * 60 * 60;
+const TOKEN_TTL_SECONDS = 14 * 24 * 60 * 60;
 
 function base64url(value: Buffer | string): string {
   return Buffer.from(value).toString("base64url");

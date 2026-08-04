@@ -1,5 +1,7 @@
 import "server-only";
 
+import { createHmac, randomBytes } from "node:crypto";
+
 /**
  * LOGGING ESTRUTURADO.
  *
@@ -70,19 +72,47 @@ export const logger = {
 };
 
 /**
- * Identificador estável e não reversível, para correlacionar pedidos sem
- * guardar o dado original.
+ * Sal secreto, gerado uma vez por processo e NUNCA registado.
  *
- * NÃO é criptograficamente seguro nem pretende ser: é FNV-1a, escolhido por ser
- * síncrono e sem dependências. Um IP tem pouca entropia, pelo que um atacante
- * com a lista de IPs possíveis pode inverter isto por força bruta. Serve para
- * "estes 4 pedidos vieram do mesmo sítio", não para anonimização forte.
+ * ═══════════════════════════════════════════════════════════════════════════
+ * PORQUE A VERSÃO ANTERIOR NÃO SERVIA
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * Era FNV-1a de 32 bits, sem chave. O espaço IPv4 tem exatamente 2^32 endereços
+ * — o mesmo tamanho da saída. Quem tivesse acesso aos registos podia percorrer
+ * os 4,3 mil milhões de endereços, passá-los pela mesma função de vinte linhas e
+ * recuperar o IP em minutos.
+ *
+ * Isso tornava a promessa do cabeçalho deste ficheiro — "IP nunca em claro" —
+ * falsa na prática. E não era um detalhe: o IP recuperado vinha correlacionado,
+ * na mesma linha, com o facto de aquela pessoa ter marcado uma consulta de
+ * fisioterapia. Um hash sem chave de um valor de baixa entropia não é
+ * pseudonimização; é ofuscação.
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ * PORQUE UM SAL POR PROCESSO, E NÃO UMA VARIÁVEL DE AMBIENTE
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * Sem a chave, o HMAC é irreversível por muito pequeno que seja o espaço de
+ * entrada. E gerar a chave em memória evita mais um segredo para configurar,
+ * rodar e eventualmente vazar.
+ *
+ * O que se perde: dois pedidos servidos por instâncias diferentes deixam de dar
+ * o mesmo valor. Não é regressão real — o limitador de pedidos já é por
+ * instância e em memória, pelo que a correlação útil sempre foi dentro da mesma
+ * instância. E há aqui um efeito lateral bom: a chave morre com o processo, o
+ * que limita naturalmente por quanto tempo os registos são correlacionáveis.
+ */
+const LOG_SALT = randomBytes(32);
+
+/**
+ * Identificador estável e irreversível, para correlacionar pedidos do mesmo IP
+ * sem guardar o IP.
+ *
+ * Truncado a 12 caracteres: chega de sobra para distinguir os IPs que aparecem
+ * numa janela de limitação de pedidos, e um valor curto é mais legível quando
+ * se está a ler registos à procura de um padrão de abuso.
  */
 export function hashForLogs(value: string): string {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return (hash >>> 0).toString(36);
+  return createHmac("sha256", LOG_SALT).update(value).digest("base64url").slice(0, 12);
 }

@@ -18,7 +18,9 @@
     "check:messages": "node scripts/check-messages.mjs",
     "check:slots": "tsx scripts/check-slots.ts",
     "check:google": "tsx scripts/check-google.mts",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:contrast && npm run check:messages && npm run check:slots"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:contrast && npm run check:messages && npm run check:slots",
+    "check:content": "node scripts/check-content.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
@@ -49,9 +51,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "domutils": "^4.0.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "eslint-plugin-jsx-a11y": "^6.10.2",
+    "htmlparser2": "^12.0.0",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
