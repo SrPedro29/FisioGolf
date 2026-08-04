@@ -52,3 +52,50 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 export type PublicEnv = typeof env;
+
+/**
+ * TRAVA: não deixar um deploy sair com o URL de desenvolvimento.
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ * PORQUE ISTO EXISTE — ACONTECEU MESMO
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * O `.default("http://localhost:3000")` acima é conveniente em local, mas tem um
+ * lado mau: quando a variável falta num deploy, ele preenche-a EM SILÊNCIO. Não
+ * há erro, o build passa, o site abre — e só se descobre quando alguém recebe um
+ * email cujo botão de confirmar aponta para `localhost:3000`.
+ *
+ * Foi exatamente assim que apareceu: uma marcação gerou um link para localhost
+ * e o fisioterapeuta ficou sem forma de confirmar a consulta.
+ *
+ * O que este URL decide, e portanto o que sai errado com ele: o link de
+ * confirmação nos emails, os URLs absolutos do sitemap, do JSON-LD e da imagem
+ * Open Graph.
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ * PORQUE A CONDIÇÃO É `VERCEL` E NÃO `NODE_ENV === "production"`
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * `npm run build` em local também corre com `NODE_ENV=production`. Usar isso
+ * como condição faria o build local rebentar sempre que o `.env.local` tivesse
+ * localhost — que é o valor correto em local.
+ *
+ * `VERCEL` só existe quando o código é construído ou executado na plataforma, e
+ * é ela que distingue "estou a preparar um deploy" de "estou a testar aqui".
+ *
+ * No browser esta verificação não corre: `VERCEL` não tem prefixo
+ * `NEXT_PUBLIC_`, logo fica `undefined` no bundle do cliente. É o que se quer —
+ * o sítio onde isto tem de falhar é o build, não o ecrã do visitante.
+ */
+if (process.env.VERCEL && env.NEXT_PUBLIC_SITE_URL.includes("localhost")) {
+  throw new Error(
+    "NEXT_PUBLIC_SITE_URL não está definida neste ambiente da Vercel, e o valor por " +
+      "omissão (http://localhost:3000) foi usado.\n\n" +
+      "Isto produziria links de confirmação para localhost nos emails, e URLs " +
+      "inválidos no sitemap e no JSON-LD.\n\n" +
+      "Define NEXT_PUBLIC_SITE_URL nas variáveis de ambiente do projeto, para ESTE " +
+      "ambiente (Production e/ou Preview), com o domínio real em https:// e sem " +
+      "barra final. Depois faz redeploy — as variáveis NEXT_PUBLIC_* são embutidas " +
+      "durante o build e não se aplicam a deployments já feitos.",
+  );
+}
