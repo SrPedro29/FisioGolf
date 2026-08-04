@@ -1,5 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
+import { JsonLd } from "@/components/seo/json-ld";
+import { practiceJsonLd } from "@/lib/seo/structured-data";
 import { About } from "@/components/sections/about";
 import { Benefits } from "@/components/sections/benefits";
 import { FinalCta } from "@/components/sections/final-cta";
@@ -38,6 +40,14 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <main id="conteudo" className="flex-1">
+      {/*
+        Os dados estruturados vão SÓ na página inicial. Repeti-los em cada
+        página faria o Google ver várias declarações da mesma entidade e ter de
+        escolher a canónica — as interiores identificam-se por migalhas, que
+        apontam para esta.
+      */}
+      {isLocale(locale) && <JsonLd data={await practiceJsonLd(locale)} />}
+
       <Hero locale={locale} />
       <About locale={locale} />
       <Services locale={locale} />

@@ -5,7 +5,6 @@
     "description": "Fisioterapia especializada em jogadores de golfe em Portugal. Avaliação biomecânica do swing, tratamento de lesões e programas de performance. Marque a sua avaliação.",
     "ogImageAlt": "Fisioterapia especializada para jogadores de golfe"
   },
-
   "nav": {
     "skipToContent": "Saltar para o conteúdo principal",
     "mainNavLabel": "Navegação principal",
@@ -22,7 +21,6 @@
     "closeMenu": "Fechar menu de navegação",
     "language": "Idioma"
   },
-
   "hero": {
     "eyebrow": "Fisioterapia dedicada ao golfe",
     "title": "Volte a jogar 18 buracos sem pensar nas costas.",
@@ -34,12 +32,20 @@
     "badgeTitle": "Avaliação do swing",
     "badgeBody": "Análise em vídeo incluída na primeira consulta",
     "stats": {
-      "experience": { "value": "10+", "label": "anos em fisioterapia desportiva" },
-      "golfers": { "value": "400+", "label": "golfistas acompanhados" },
-      "duration": { "value": "60 min", "label": "primeira avaliação" }
+      "experience": {
+        "value": "10+",
+        "label": "anos em fisioterapia desportiva"
+      },
+      "golfers": {
+        "value": "400+",
+        "label": "golfistas acompanhados"
+      },
+      "duration": {
+        "value": "60 min",
+        "label": "primeira avaliação"
+      }
     }
   },
-
   "about": {
     "eyebrow": "Sobre",
     "title": "Trato golfistas, não apenas costas doridas.",
@@ -56,7 +62,6 @@
     },
     "note": "As credenciais acima são exemplos e devem ser substituídas pelas qualificações reais."
   },
-
   "services": {
     "eyebrow": "Serviços",
     "title": "O que trato",
@@ -90,7 +95,6 @@
       }
     }
   },
-
   "benefits": {
     "eyebrow": "Benefícios",
     "title": "O que muda no seu jogo",
@@ -114,7 +118,6 @@
       }
     }
   },
-
   "testimonials": {
     "eyebrow": "Testemunhos",
     "title": "O que dizem os jogadores",
@@ -140,7 +143,6 @@
       }
     }
   },
-
   "location": {
     "eyebrow": "Localização",
     "title": "O consultório",
@@ -156,7 +158,6 @@
     "mapLoad": "Carregar o mapa",
     "mapNote": "Ao carregar, aceita a partilha de dados com o Google."
   },
-
   "finalCta": {
     "eyebrow": "Próximo passo",
     "title": "A primeira consulta responde a uma pergunta: o que está a limitar o seu swing?",
@@ -165,7 +166,151 @@
     "ctaSecondary": "Tenho uma dúvida",
     "reassurance": "Resposta habitual em menos de 24 horas."
   },
-
+  "contact": {
+    "eyebrow": "Falar comigo",
+    "title": "Tem uma dúvida antes de marcar?",
+    "description": "Descreva a sua situação e respondo pessoalmente. Se preferir, ligue diretamente — muitas vezes é mais rápido.",
+    "formTitle": "Enviar mensagem",
+    "formSubtitle": "Quanto mais detalhe der sobre a dor e o seu jogo, mais útil será a resposta.",
+    "nameLabel": "Nome",
+    "namePlaceholder": "O seu nome",
+    "emailLabel": "Email",
+    "emailPlaceholder": "o.seu.email@exemplo.pt",
+    "phoneLabel": "Telefone",
+    "phonePlaceholder": "+351 910 000 000",
+    "phoneHelp": "Opcional. Só o uso se preferir que ligue de volta.",
+    "subjectLabel": "Assunto",
+    "subjectPlaceholder": "Ex.: dor lombar depois de jogar",
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Onde dói, há quanto tempo, e o que sente durante o swing...",
+    "messageHelp": "Mínimo {min} caracteres. Inclua há quanto tempo tem a queixa.",
+    "consentLabel": "Autorizo o tratamento dos dados enviados para efeitos de resposta a este contacto.",
+    "submit": "Enviar mensagem",
+    "responseTime": "Resposta habitual em menos de 24 horas.",
+    "directTitle": "Contacto direto",
+    "directBody": "Se preferir falar em vez de escrever, ou se for urgente:",
+    "hoursTitle": "Horário",
+    "closed": "Fechado",
+    "privacyTitle": "Os seus dados",
+    "privacyBody": "Os dados que enviar são usados apenas para responder ao seu contacto e não são partilhados com terceiros. A mensagem pode conter informação de saúde, tratada como categoria especial ao abrigo do RGPD.",
+    "privacyLink": "Ler a política de privacidade",
+    "errors": {
+      "nameTooShort": "Indique o seu nome.",
+      "nameTooLong": "O nome é demasiado longo.",
+      "emailInvalid": "Introduza um endereço de email válido.",
+      "emailTooLong": "O endereço de email é demasiado longo.",
+      "phoneInvalid": "Número de telefone inválido. Use apenas dígitos, espaços e o indicativo.",
+      "subjectTooLong": "O assunto é demasiado longo.",
+      "messageTooShort": "Descreva um pouco mais a sua situação para poder ajudar.",
+      "messageTooLong": "A mensagem é demasiado longa.",
+      "consentRequired": "É necessário autorizar o tratamento dos dados para enviar.",
+      "generic": "Este campo não é válido."
+    },
+    "status": {
+      "submitting": "A enviar",
+      "successTitle": "Mensagem enviada",
+      "successBody": "Recebi o seu contacto e respondo normalmente em menos de 24 horas. Enviei-lhe também uma confirmação por email.",
+      "sendAnother": "Enviar outra mensagem",
+      "errorTitle": "Não foi possível enviar",
+      "rateLimited": "Já enviou várias mensagens há pouco. Tente novamente dentro de {minutes} minutos, ou ligue diretamente.",
+      "error_validation": "Há campos por corrigir. Verifique as mensagens acima.",
+      "error_rateLimited": "Já enviou várias mensagens há pouco. Aguarde uns minutos ou ligue diretamente.",
+      "error_badRequest": "O pedido foi recusado. Recarregue a página e tente novamente.",
+      "error_payloadTooLarge": "A mensagem é demasiado longa. Reduza o texto e tente de novo.",
+      "error_emailFailed": "O envio falhou do nosso lado. Tente novamente daqui a pouco ou ligue diretamente.",
+      "error_serverError": "Ocorreu um erro inesperado. Tente novamente ou ligue diretamente."
+    }
+  },
+  "booking": {
+    "eyebrow": "Marcar consulta",
+    "title": "Escolha o dia e a hora",
+    "description": "Horários reais, sincronizados com a agenda do consultório. O pedido é confirmado pessoalmente antes da consulta.",
+    "facts": {
+      "duration": "Consulta de {minutes} minutos",
+      "pending": "Confirmação pessoal em 24 h",
+      "location": "Consultório próprio"
+    },
+    "loading": "A consultar disponibilidade",
+    "duration": "{minutes} minutos",
+    "slotsAvailable": "{count, plural, =1 {1 horário} other {# horários}}",
+    "slotAria": "{time} de {date}",
+    "calendar": {
+      "label": "Calendário de disponibilidade",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Mês seguinte",
+      "dayAvailable": "{date}, {count, plural, =1 {1 horário livre} other {# horários livres}}",
+      "dayFull": "{date}, sem vagas",
+      "dayClosed": "{date}, encerrado",
+      "dayOutOfRange": "{date}, fora do período de marcação",
+      "legendAvailable": "Com vagas",
+      "legendFull": "Sem vagas",
+      "legendClosed": "Encerrado"
+    },
+    "privacyNote": "Os dados desta marcação são usados apenas para agendar e confirmar a consulta, e podem incluir informação de saúde tratada como categoria especial ao abrigo do RGPD.",
+    "privacyLink": "Política de privacidade",
+    "steps": {
+      "day": "Escolha o dia",
+      "time": "Escolha a hora",
+      "details": "Os seus dados"
+    },
+    "form": {
+      "nameLabel": "Nome completo",
+      "namePlaceholder": "O seu nome",
+      "emailLabel": "Email",
+      "emailPlaceholder": "o.seu.email@exemplo.pt",
+      "phoneLabel": "Telemóvel",
+      "phonePlaceholder": "+351 910 000 000",
+      "phoneHelp": "Necessário para o contactar caso seja preciso remarcar.",
+      "serviceLabel": "Motivo da consulta",
+      "notesLabel": "Notas",
+      "notesPlaceholder": "Descreva a dor, há quanto tempo a sente e o que a agrava no seu jogo...",
+      "notesHelp": "Opcional, mas ajuda a preparar a consulta.",
+      "consentLabel": "Autorizo o tratamento dos meus dados para efeitos de marcação e confirmação desta consulta.",
+      "submit": "Pedir marcação",
+      "submitting": "A enviar pedido"
+    },
+    "success": {
+      "title": "Pedido enviado",
+      "pendingNotice": "O horário ficou reservado, mas o pedido ainda precisa de confirmação. Recebe uma resposta normalmente em menos de 24 horas em dias úteis. Aguarde essa confirmação antes de se deslocar.",
+      "reference": "Referência:",
+      "emailSent": "Enviámos os detalhes para o seu email."
+    },
+    "loadError": {
+      "title": "Não foi possível carregar os horários",
+      "body": "A ligação à agenda falhou. Pode tentar novamente ou marcar por telefone.",
+      "retry": "Tentar novamente",
+      "callInstead": "Ou ligue para {phone}"
+    },
+    "empty": {
+      "title": "Sem horários disponíveis",
+      "body": "Não há vagas nos próximos {days} dias. Ligue diretamente — muitas vezes consigo encaixar fora dos horários publicados.",
+      "callInstead": "Ligar para {phone}"
+    },
+    "errors": {
+      "nameTooShort": "Indique o seu nome.",
+      "nameTooLong": "O nome é demasiado longo.",
+      "emailInvalid": "Introduza um endereço de email válido.",
+      "emailTooLong": "O endereço de email é demasiado longo.",
+      "phoneRequired": "O telemóvel é necessário para confirmar a marcação.",
+      "phoneInvalid": "Número de telefone inválido.",
+      "serviceInvalid": "Escolha um motivo de consulta.",
+      "slotRequired": "Escolha um horário.",
+      "slotInvalid": "Horário inválido. Escolha outro.",
+      "notesTooLong": "As notas são demasiado longas.",
+      "consentRequired": "É necessário autorizar o tratamento dos dados.",
+      "generic": "Este campo não é válido.",
+      "api": {
+        "validation": "Há campos por corrigir. Verifique as mensagens acima.",
+        "rateLimited": "Já fez vários pedidos há pouco. Aguarde uns minutos ou ligue diretamente.",
+        "badRequest": "O pedido foi recusado. Recarregue a página e tente novamente.",
+        "payloadTooLarge": "As notas são demasiado longas. Reduza o texto.",
+        "slotTaken": "Este horário foi ocupado entretanto. Atualizámos a lista — escolha outro.",
+        "calendarUnavailable": "A agenda está temporariamente indisponível. Tente daqui a pouco ou ligue.",
+        "emailFailed": "O pedido não foi concluído. Tente novamente ou ligue diretamente.",
+        "serverError": "Ocorreu um erro inesperado. Tente novamente ou ligue diretamente."
+      }
+    }
+  },
   "footer": {
     "tagline": "Fisioterapia orientada ao gesto do golfe. Avaliação, tratamento e performance, num consultório dedicado.",
     "navTitle": "Navegação",
@@ -173,7 +318,6 @@
     "rights": "Todos os direitos reservados.",
     "privacy": "Política de privacidade"
   },
-
   "soon": {
     "badge": "Em construção",
     "bookingTitle": "Marcação de consulta",
@@ -185,14 +329,12 @@
     "meanwhile": "Entretanto, pode contactar diretamente:",
     "back": "Voltar ao início"
   },
-
   "notFound": {
     "code": "404",
     "title": "Página não encontrada",
     "body": "O endereço que seguiu não existe ou foi alterado.",
     "back": "Voltar ao início"
   },
-
   "preview": {
     "badge": "Sistema de design",
     "title": "Escolha da paleta",
@@ -220,9 +362,43 @@
     "loading": "A carregar",
     "disabled": "Indisponível"
   },
-
   "imagePlaceholder": {
     "label": "Imagem a substituir",
     "hint": "Recomendado: {width}×{height} px"
+  },
+  "emails": {
+    "receipt": {
+      "subject": "Pedido de marcação recebido — {when}",
+      "preview": "Pedido recebido para {when} — aguarda confirmação",
+      "heading": "Recebi o seu pedido de marcação",
+      "greeting": "Olá {name}, obrigado. Deixo aqui os detalhes do que pediu.",
+      "referenceLabel": "Referência {reference}",
+      "pendingTitle": "Ainda falta a confirmação",
+      "pendingBody": "O horário ficou reservado, mas o pedido precisa de ser confirmado por mim. Envio-lhe uma resposta em breve — normalmente dentro de 24 horas em dias úteis. Aguarde essa confirmação antes de se deslocar.",
+      "changeInstructions": "Se precisar de alterar ou cancelar, responda a este email ou ligue para {phone}, indicando a referência acima.",
+      "signOff": "Até breve,"
+    },
+    "confirmed": {
+      "subject": "Consulta confirmada — {when}",
+      "preview": "A sua consulta de {when} está confirmada",
+      "heading": "A sua consulta está confirmada",
+      "greeting": "Olá {name}, está tudo certo para a data abaixo.",
+      "referenceLabel": "Referência {reference}",
+      "statusTitle": "Confirmada",
+      "statusBody": "Já pode contar com esta consulta. Sugiro chegar cinco minutos antes e trazer roupa confortável que permita movimento.",
+      "changeInstructions": "Se precisar de remarcar, responda a este email ou ligue para {phone} com a maior antecedência possível.",
+      "signOff": "Até breve,"
+    },
+    "declined": {
+      "subject": "Sobre o seu pedido de marcação — {when}",
+      "preview": "Não consigo receber-lhe em {when}",
+      "heading": "Não consigo receber-lhe nesse horário",
+      "greeting": "Olá {name}, obrigado pelo seu pedido.",
+      "referenceLabel": "Referência {reference}",
+      "statusTitle": "Horário indisponível",
+      "statusBody": "Infelizmente esse horário deixou de estar disponível. Peço desculpa pelo incómodo — não ficou nenhuma consulta marcada.",
+      "changeInstructions": "Pode escolher outro horário no site, ou ligar para {phone} para combinarmos diretamente.",
+      "signOff": "Com os melhores cumprimentos,"
+    }
   }
 }

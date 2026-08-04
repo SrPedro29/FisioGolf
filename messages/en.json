@@ -5,7 +5,6 @@
     "description": "Specialist physiotherapy for golfers in Portugal. Swing biomechanics assessment, injury treatment and performance programmes. Book your assessment.",
     "ogImageAlt": "Specialist physiotherapy for golf players"
   },
-
   "nav": {
     "skipToContent": "Skip to main content",
     "mainNavLabel": "Main navigation",
@@ -22,7 +21,6 @@
     "closeMenu": "Close navigation menu",
     "language": "Language"
   },
-
   "hero": {
     "eyebrow": "Physiotherapy built around golf",
     "title": "Play all 18 holes without thinking about your back.",
@@ -34,12 +32,20 @@
     "badgeTitle": "Swing assessment",
     "badgeBody": "Video analysis included in your first session",
     "stats": {
-      "experience": { "value": "10+", "label": "years in sports physiotherapy" },
-      "golfers": { "value": "400+", "label": "golfers treated" },
-      "duration": { "value": "60 min", "label": "first assessment" }
+      "experience": {
+        "value": "10+",
+        "label": "years in sports physiotherapy"
+      },
+      "golfers": {
+        "value": "400+",
+        "label": "golfers treated"
+      },
+      "duration": {
+        "value": "60 min",
+        "label": "first assessment"
+      }
     }
   },
-
   "about": {
     "eyebrow": "About",
     "title": "I treat golfers, not just sore backs.",
@@ -56,7 +62,6 @@
     },
     "note": "The credentials above are examples and must be replaced with the real qualifications."
   },
-
   "services": {
     "eyebrow": "Services",
     "title": "What I treat",
@@ -90,7 +95,6 @@
       }
     }
   },
-
   "benefits": {
     "eyebrow": "Benefits",
     "title": "What changes in your game",
@@ -114,7 +118,6 @@
       }
     }
   },
-
   "testimonials": {
     "eyebrow": "Testimonials",
     "title": "What players say",
@@ -140,7 +143,6 @@
       }
     }
   },
-
   "location": {
     "eyebrow": "Location",
     "title": "The clinic",
@@ -156,7 +158,6 @@
     "mapLoad": "Load the map",
     "mapNote": "Loading it means accepting data sharing with Google."
   },
-
   "finalCta": {
     "eyebrow": "Next step",
     "title": "The first session answers one question: what is limiting your swing?",
@@ -165,7 +166,151 @@
     "ctaSecondary": "I have a question",
     "reassurance": "Usually answered within 24 hours."
   },
-
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "A question before you book?",
+    "description": "Describe your situation and I will reply personally. If you prefer, call directly — it is often quicker.",
+    "formTitle": "Send a message",
+    "formSubtitle": "The more detail you give about the pain and your game, the more useful the reply will be.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+351 910 000 000",
+    "phoneHelp": "Optional. Only used if you would rather I call you back.",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "e.g. low back pain after playing",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Where it hurts, how long for, and what you feel during the swing...",
+    "messageHelp": "Minimum {min} characters. Include how long you have had the problem.",
+    "consentLabel": "I consent to my data being processed in order to reply to this enquiry.",
+    "submit": "Send message",
+    "responseTime": "Usually answered within 24 hours.",
+    "directTitle": "Direct contact",
+    "directBody": "If you would rather talk than write, or it is urgent:",
+    "hoursTitle": "Opening hours",
+    "closed": "Closed",
+    "privacyTitle": "Your data",
+    "privacyBody": "The data you send is used solely to reply to your enquiry and is not shared with third parties. Your message may contain health information, which is treated as a special category under GDPR.",
+    "privacyLink": "Read the privacy policy",
+    "errors": {
+      "nameTooShort": "Please enter your name.",
+      "nameTooLong": "That name is too long.",
+      "emailInvalid": "Please enter a valid email address.",
+      "emailTooLong": "That email address is too long.",
+      "phoneInvalid": "Invalid phone number. Use digits, spaces and the country code only.",
+      "subjectTooLong": "That subject is too long.",
+      "messageTooShort": "Please describe your situation in a little more detail so I can help.",
+      "messageTooLong": "That message is too long.",
+      "consentRequired": "You need to consent to data processing before sending.",
+      "generic": "This field is not valid."
+    },
+    "status": {
+      "submitting": "Sending",
+      "successTitle": "Message sent",
+      "successBody": "I have received your enquiry and usually reply within 24 hours. A confirmation has also been sent to your email.",
+      "sendAnother": "Send another message",
+      "errorTitle": "Could not send",
+      "rateLimited": "You have sent several messages recently. Please try again in {minutes} minutes, or call directly.",
+      "error_validation": "Some fields need fixing. Check the messages above.",
+      "error_rateLimited": "You have sent several messages recently. Please wait a few minutes or call directly.",
+      "error_badRequest": "The request was rejected. Please reload the page and try again.",
+      "error_payloadTooLarge": "That message is too long. Please shorten it and try again.",
+      "error_emailFailed": "Sending failed on our side. Please try again shortly or call directly.",
+      "error_serverError": "Something unexpected went wrong. Please try again or call directly."
+    }
+  },
+  "booking": {
+    "eyebrow": "Book a session",
+    "title": "Pick a day and time",
+    "description": "Live availability, synced with the clinic diary. Every request is personally confirmed before the session.",
+    "facts": {
+      "duration": "{minutes}-minute session",
+      "pending": "Personally confirmed within 24 h",
+      "location": "Private clinic"
+    },
+    "loading": "Checking availability",
+    "duration": "{minutes} minutes",
+    "slotsAvailable": "{count, plural, =1 {1 slot} other {# slots}}",
+    "slotAria": "{time} on {date}",
+    "calendar": {
+      "label": "Availability calendar",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "dayAvailable": "{date}, {count, plural, =1 {1 slot free} other {# slots free}}",
+      "dayFull": "{date}, fully booked",
+      "dayClosed": "{date}, closed",
+      "dayOutOfRange": "{date}, outside the booking window",
+      "legendAvailable": "Slots free",
+      "legendFull": "Fully booked",
+      "legendClosed": "Closed"
+    },
+    "privacyNote": "The data in this booking is used only to schedule and confirm your session, and may include health information treated as a special category under GDPR.",
+    "privacyLink": "Privacy policy",
+    "steps": {
+      "day": "Choose a day",
+      "time": "Choose a time",
+      "details": "Your details"
+    },
+    "form": {
+      "nameLabel": "Full name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "phoneLabel": "Mobile",
+      "phonePlaceholder": "+351 910 000 000",
+      "phoneHelp": "Needed so I can reach you if the session has to move.",
+      "serviceLabel": "Reason for the session",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Describe the pain, how long you have had it, and what makes it worse in your game...",
+      "notesHelp": "Optional, but it helps me prepare.",
+      "consentLabel": "I consent to my data being processed to schedule and confirm this session.",
+      "submit": "Request booking",
+      "submitting": "Sending request"
+    },
+    "success": {
+      "title": "Request sent",
+      "pendingNotice": "Your slot is held, but the request still needs confirmation. You will normally hear back within 24 hours on working days. Please wait for that confirmation before travelling.",
+      "reference": "Reference:",
+      "emailSent": "We have emailed you the details."
+    },
+    "loadError": {
+      "title": "Could not load available times",
+      "body": "The connection to the diary failed. You can try again or book by phone.",
+      "retry": "Try again",
+      "callInstead": "Or call {phone}"
+    },
+    "empty": {
+      "title": "No times available",
+      "body": "There are no openings in the next {days} days. Give me a call — I can often fit people in outside the published hours.",
+      "callInstead": "Call {phone}"
+    },
+    "errors": {
+      "nameTooShort": "Please enter your name.",
+      "nameTooLong": "That name is too long.",
+      "emailInvalid": "Please enter a valid email address.",
+      "emailTooLong": "That email address is too long.",
+      "phoneRequired": "A mobile number is needed to confirm the booking.",
+      "phoneInvalid": "Invalid phone number.",
+      "serviceInvalid": "Please choose a reason for the session.",
+      "slotRequired": "Please choose a time.",
+      "slotInvalid": "Invalid time. Please choose another.",
+      "notesTooLong": "Those notes are too long.",
+      "consentRequired": "You need to consent to data processing.",
+      "generic": "This field is not valid.",
+      "api": {
+        "validation": "Some fields need fixing. Check the messages above.",
+        "rateLimited": "You have made several requests recently. Please wait a few minutes or call.",
+        "badRequest": "The request was rejected. Please reload the page and try again.",
+        "payloadTooLarge": "Those notes are too long. Please shorten them.",
+        "slotTaken": "That time was taken in the meantime. We refreshed the list — please pick another.",
+        "calendarUnavailable": "The diary is temporarily unavailable. Try shortly or give me a call.",
+        "emailFailed": "The request did not complete. Please try again or call.",
+        "serverError": "Something unexpected went wrong. Please try again or call."
+      }
+    }
+  },
   "footer": {
     "tagline": "Physiotherapy built around the golf swing. Assessment, treatment and performance, in a dedicated clinic.",
     "navTitle": "Navigation",
@@ -173,7 +318,6 @@
     "rights": "All rights reserved.",
     "privacy": "Privacy policy"
   },
-
   "soon": {
     "badge": "Coming soon",
     "bookingTitle": "Book a session",
@@ -185,14 +329,12 @@
     "meanwhile": "In the meantime, you can get in touch directly:",
     "back": "Back to home"
   },
-
   "notFound": {
     "code": "404",
     "title": "Page not found",
     "body": "The address you followed does not exist or has changed.",
     "back": "Back to home"
   },
-
   "preview": {
     "badge": "Design system",
     "title": "Choosing the palette",
@@ -220,9 +362,43 @@
     "loading": "Loading",
     "disabled": "Unavailable"
   },
-
   "imagePlaceholder": {
     "label": "Image to be replaced",
     "hint": "Recommended: {width}×{height} px"
+  },
+  "emails": {
+    "receipt": {
+      "subject": "Booking request received — {when}",
+      "preview": "Request received for {when} — awaiting confirmation",
+      "heading": "I have received your booking request",
+      "greeting": "Hello {name}, thank you. Here are the details of what you asked for.",
+      "referenceLabel": "Reference {reference}",
+      "pendingTitle": "Still awaiting confirmation",
+      "pendingBody": "Your slot is held, but the request still needs to be confirmed by me. I will reply shortly — normally within 24 hours on working days. Please wait for that confirmation before travelling.",
+      "changeInstructions": "If you need to change or cancel, reply to this email or call {phone}, quoting the reference above.",
+      "signOff": "See you soon,"
+    },
+    "confirmed": {
+      "subject": "Session confirmed — {when}",
+      "preview": "Your session on {when} is confirmed",
+      "heading": "Your session is confirmed",
+      "greeting": "Hello {name}, everything is set for the date below.",
+      "referenceLabel": "Reference {reference}",
+      "statusTitle": "Confirmed",
+      "statusBody": "You can count on this session. I suggest arriving five minutes early and bringing comfortable clothing that allows movement.",
+      "changeInstructions": "If you need to reschedule, reply to this email or call {phone} as far in advance as you can.",
+      "signOff": "See you soon,"
+    },
+    "declined": {
+      "subject": "About your booking request — {when}",
+      "preview": "I cannot see you on {when}",
+      "heading": "I cannot see you at that time",
+      "greeting": "Hello {name}, thank you for your request.",
+      "referenceLabel": "Reference {reference}",
+      "statusTitle": "Time unavailable",
+      "statusBody": "Unfortunately that time is no longer available. I am sorry for the inconvenience — no session has been booked.",
+      "changeInstructions": "You can pick another time on the website, or call {phone} and we will arrange it directly.",
+      "signOff": "Kind regards,"
+    }
   }
 }

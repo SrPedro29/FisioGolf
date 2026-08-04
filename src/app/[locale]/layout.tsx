@@ -4,13 +4,14 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { ThemeLab } from "@/components/dev/theme-lab";
+import { ThemeLabGate } from "@/components/dev/theme-lab-gate";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ThemeStyles } from "@/components/theme/theme-styles";
 import { Toaster } from "@/components/ui/toaster";
 import { htmlLang, isLocale, locales } from "@/i18n/routing";
 import { env } from "@/lib/env";
+import { isIndexable } from "@/lib/seo/indexable";
 import { fontVariables } from "@/lib/theme/fonts";
 import { DEFAULT_THEME } from "@/lib/theme/palettes";
 import { ThemeProvider } from "@/lib/theme/theme-provider";
@@ -62,11 +63,33 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
       siteName: t("titleTemplate").replace("%s | ", ""),
       title: t("title"),
       description: t("description"),
+      /*
+       * A imagem NÃO é declarada aqui. O ficheiro `opengraph-image.tsx` ao lado
+       * deste layout é detetado por convenção e o Next injeta as tags
+       * `og:image` — com URL absoluto, dimensões, tipo e o texto alternativo
+       * traduzido que vem do `generateImageMetadata`. Declará-la à mão daria
+       * duas tags a competir.
+       */
+    },
+
+    /*
+     * `summary_large_image` produz o cartão grande em vez da miniatura ao lado
+     * do texto. Com uma imagem de 1200×630 desenhada para ser lida, a miniatura
+     * desperdiça-a.
+     */
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
     },
 
     robots: {
-      /* Só indexar quando estiver num domínio real. */
-      index: env.NEXT_PUBLIC_SITE_URL.startsWith("https://"),
+      /*
+       * Mesma decisão do `robots.txt`, vinda da mesma função — se divergissem, o
+       * ficheiro diria uma coisa e a meta tag outra, e o Google escolheria a
+       * mais restritiva sem avisar ninguém.
+       */
+      index: isIndexable(),
       follow: true,
     },
   };
@@ -110,7 +133,8 @@ export default async function LocaleLayout({
             {children}
             <Footer locale={locale} />
             <Toaster />
-            {env.NEXT_PUBLIC_THEME_LAB && <ThemeLab />}
+            {/* A condição vive dentro da porta — ver `theme-lab-gate.tsx`. */}
+            <ThemeLabGate />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
