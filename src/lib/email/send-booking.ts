@@ -13,6 +13,7 @@ import { resendClient } from "@/lib/email/client";
 import { emailEnv } from "@/lib/env.server";
 import { logger } from "@/lib/logger";
 import { buildIcsEvent } from "@/lib/booking/ics";
+import { htmlLang, isLocale } from "@/i18n/routing";
 import { formattedAddress, site } from "@/content/site";
 import type { BookingInput } from "@/lib/validation/booking";
 
@@ -117,6 +118,9 @@ export async function sendPatientBookingEmail(options: {
     namespace: `emails.${options.variant}`,
   });
 
+  /* O rodapé é partilhado por todos os emails — vive um nível acima. */
+  const tShared = await getTranslations({ locale: options.locale, namespace: "emails" });
+
   const isReceipt = options.variant === "receipt";
 
   /* Rótulo do serviço no idioma DO DOENTE, não no do consultório. */
@@ -130,7 +134,14 @@ export async function sendPatientBookingEmail(options: {
       clinicName: site.clinicName,
       clinicAddress: formattedAddress(),
       practitionerName: site.practitionerName,
+      /*
+       * O idioma do documento. Estava fixo em `pt` no layout partilhado, o que
+       * fazia um email inglês declarar-se português — e com ele o leitor de ecrã
+       * a ler inglês com pronúncia portuguesa.
+       */
+      lang: isLocale(options.locale) ? htmlLang[options.locale] : "pt-PT",
       strings: {
+        footer: tShared("footer", { clinic: site.clinicName }),
         preview: t("preview", { when: options.whenLabel }),
         heading: t("heading"),
         greeting: t("greeting", { name: options.name }),

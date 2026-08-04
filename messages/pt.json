@@ -367,6 +367,16 @@
     "hint": "Recomendado: {width}×{height} px"
   },
   "emails": {
+    "contactReceipt": {
+      "subject": "Recebi a sua mensagem — {clinic}",
+      "preview": "Recebi a sua mensagem — respondo em breve.",
+      "heading": "Recebi a sua mensagem",
+      "greeting": "Olá {name},",
+      "body": "Obrigado pelo contacto. Vou ler com atenção e responder-lhe pessoalmente, normalmente dentro de 24 horas em dias úteis.",
+      "urgent": "Se for urgente, pode ligar diretamente para {phone}.",
+      "copyLabel": "Cópia da sua mensagem",
+      "signOff": "Com os melhores cumprimentos,"
+    },
     "receipt": {
       "subject": "Pedido de marcação recebido — {when}",
       "preview": "Pedido recebido para {when} — aguarda confirmação",
@@ -399,6 +409,7 @@
       "statusBody": "Infelizmente esse horário deixou de estar disponível. Peço desculpa pelo incómodo — não ficou nenhuma consulta marcada.",
       "changeInstructions": "Pode escolher outro horário no site, ou ligar para {phone} para combinarmos diretamente.",
       "signOff": "Com os melhores cumprimentos,"
-    }
+    },
+    "footer": "Enviado automaticamente pelo site {clinic}."
   }
 }

@@ -367,6 +367,16 @@
     "hint": "Recommended: {width}×{height} px"
   },
   "emails": {
+    "contactReceipt": {
+      "subject": "I've received your message — {clinic}",
+      "preview": "I've received your message — I'll reply shortly.",
+      "heading": "I've received your message",
+      "greeting": "Hello {name},",
+      "body": "Thank you for getting in touch. I'll read it carefully and reply personally, usually within 24 hours on working days.",
+      "urgent": "If it's urgent, you can call me directly on {phone}.",
+      "copyLabel": "Copy of your message",
+      "signOff": "Best regards,"
+    },
     "receipt": {
       "subject": "Booking request received — {when}",
       "preview": "Request received for {when} — awaiting confirmation",
@@ -399,6 +409,7 @@
       "statusBody": "Unfortunately that time is no longer available. I am sorry for the inconvenience — no session has been booked.",
       "changeInstructions": "You can pick another time on the website, or call {phone} and we will arrange it directly.",
       "signOff": "Kind regards,"
-    }
+    },
+    "footer": "Sent automatically by the {clinic} website."
   }
 }

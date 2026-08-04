@@ -31,6 +31,8 @@ const fontStack =
 
 export function EmailLayout({
   preview,
+  footer,
+  lang = "pt",
   children,
 }: {
   /**
@@ -39,10 +41,27 @@ export function EmailLayout({
    * costumam ser um cabeçalho inútil.
    */
   preview: string;
+  /**
+   * Rodapé, já traduzido.
+   *
+   * Era texto fixo em português — e como este layout envolve TODOS os emails,
+   * um doente inglês recebia a mensagem inteira em inglês com uma última linha
+   * em português. Passou despercebido porque o rodapé é a parte que ninguém lê
+   * ao rever uma tradução.
+   */
+  footer: string;
+  /**
+   * Idioma do documento.
+   *
+   * Não é decoração: os clientes de email usam-no para escolher a pronúncia em
+   * leitores de ecrã e para decidir se oferecem tradução automática. Estava
+   * fixo em `pt`, o que fazia um email inglês declarar-se português.
+   */
+  lang?: string;
   children: ReactNode;
 }) {
   return (
-    <Html lang="pt">
+    <Html lang={lang}>
       <Head />
       <Preview>{preview}</Preview>
       <Body
@@ -66,9 +85,7 @@ export function EmailLayout({
           {children}
 
           <Hr style={{ borderColor: emailTheme.border, margin: "28px 0 16px" }} />
-          <Text style={{ color: emailTheme.muted, fontSize: "12px", margin: 0 }}>
-            Enviado automaticamente pelo site FisioGolf.
-          </Text>
+          <Text style={{ color: emailTheme.muted, fontSize: "12px", margin: 0 }}>{footer}</Text>
         </Container>
       </Body>
     </Html>

@@ -42,6 +42,7 @@ export interface BookingPatientStrings {
   noticeBody: string;
   changeInstructions: string;
   signOff: string;
+  footer: string;
 }
 
 export function BookingPatientEmail({
@@ -52,6 +53,7 @@ export function BookingPatientEmail({
   clinicName,
   clinicAddress,
   practitionerName,
+  lang,
 }: {
   variant: BookingEmailVariant;
   strings: BookingPatientStrings;
@@ -60,11 +62,13 @@ export function BookingPatientEmail({
   clinicName: string;
   clinicAddress: string;
   practitionerName: string;
+  /** Código BCP 47 do idioma do doente, para o `lang` do documento. */
+  lang: string;
 }) {
   const notice = NOTICE_STYLES[variant];
 
   return (
-    <EmailLayout preview={strings.preview}>
+    <EmailLayout preview={strings.preview} footer={strings.footer} lang={lang}>
       <Heading as="h1" style={{ color: emailTheme.primary, fontSize: "22px", margin: "0 0 16px" }}>
         {strings.heading}
       </Heading>

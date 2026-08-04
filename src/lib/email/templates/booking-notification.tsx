@@ -1,5 +1,7 @@
 import { Button, Heading, Link, Section, Text } from "@react-email/components";
 
+import { site } from "@/content/site";
+
 import { DetailRow, EmailLayout, emailTheme } from "./shared";
 
 /**
@@ -35,7 +37,11 @@ export function BookingNotificationEmail({
   manageUrl: string;
 }) {
   return (
-    <EmailLayout preview={`Pedido de marcação — ${name}, ${whenLabel}`}>
+    <EmailLayout
+      preview={`Pedido de marcação — ${name}, ${whenLabel}`}
+      /* Ferramenta de trabalho do fisioterapeuta: sempre em português. */
+      footer={`Enviado automaticamente pelo site ${site.clinicName}.`}
+    >
       <Text
         style={{
           color: emailTheme.accent,
