@@ -1,6 +1,7 @@
 import "server-only";
 
 import { render } from "@react-email/components";
+import { getTranslations } from "next-intl/server";
 import type { ReactElement } from "react";
 
 import { ContactNotificationEmail } from "@/lib/email/templates/contact-notification";
@@ -8,6 +9,7 @@ import { ContactReceiptEmail } from "@/lib/email/templates/contact-receipt";
 import { resendClient } from "@/lib/email/client";
 import { emailEnv } from "@/lib/env.server";
 import { logger } from "@/lib/logger";
+import { htmlLang } from "@/i18n/routing";
 import { normalizeMultiline, toEmailHeaderValue } from "@/lib/sanitize";
 import { site } from "@/content/site";
 import type { ContactInput } from "@/lib/validation/contact";
@@ -143,12 +145,37 @@ export async function sendContactEmails(
 
   let receiptSent = false;
   try {
+    /*
+     * NO IDIOMA DO VISITANTE, não no do consultório.
+     *
+     * Era aqui que estava o bug: o template tinha as frases fixas em português,
+     * e quem escrevesse pelo site em inglês recebia um recibo em português com
+     * a própria mensagem em inglês lá dentro. O idioma nem sequer chegava ao
+     * servidor — não existia no schema.
+     *
+     * A notificação acima mantém-se em português de propósito: é ferramenta de
+     * trabalho do fisioterapeuta, e um dia com metade dos emails em inglês é
+     * uma fonte de erro desnecessária.
+     */
+    const t = await getTranslations({ locale: input.locale, namespace: "emails.contactReceipt" });
+    /* O rodapé é partilhado por todos os emails — vive um nível acima. */
+    const tShared = await getTranslations({ locale: input.locale, namespace: "emails" });
+
     const receiptBody = await renderEmail(
       ContactReceiptEmail({
-        name: safeName,
         message: safeMessage,
         practitionerName: site.practitionerName,
-        clinicPhone: site.phoneDisplay,
+        lang: htmlLang[input.locale],
+        strings: {
+          footer: tShared("footer", { clinic: site.clinicName }),
+          preview: t("preview"),
+          heading: t("heading"),
+          greeting: t("greeting", { name: safeName }),
+          body: t("body"),
+          urgent: t("urgent", { phone: site.phoneDisplay }),
+          copyLabel: t("copyLabel"),
+          signOff: t("signOff"),
+        },
       }),
     );
 
@@ -156,7 +183,7 @@ export async function sendContactEmails(
       from: env.CONTACT_FROM_EMAIL,
       to: input.email,
       replyTo: env.CONTACT_TO_EMAIL,
-      subject: "Recebi a sua mensagem — FisioGolf",
+      subject: t("subject", { clinic: site.clinicName }),
       html: receiptBody.html,
       text: receiptBody.text,
     });

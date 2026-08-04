@@ -113,6 +113,22 @@ export const contactSchema = z.object({
    * checkbox realmente produz — e a regra continua a exigir marcação.
    */
   consent: z.boolean().refine((value) => value === true, "consentRequired"),
+
+  /**
+   * Idioma em que o visitante navegou.
+   *
+   * Determina a língua do RECIBO enviado a ele. Não afeta a notificação ao
+   * fisioterapeuta, que é sempre português — ver `PRACTITIONER_LOCALE` na rota.
+   *
+   * Foi acrescentado depois de um contacto submetido em inglês receber o recibo
+   * em português. O campo simplesmente não existia: o idioma morria no browser
+   * e o servidor não tinha como saber em que língua responder.
+   *
+   * Tem valor por omissão para que um pedido sem este campo — um cliente
+   * antigo, um teste com curl — continue a funcionar em vez de falhar a
+   * validação.
+   */
+  locale: z.enum(["pt", "en"]).default("pt"),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

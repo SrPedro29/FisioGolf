@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Send } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -59,6 +59,7 @@ export function ContactForm() {
   const t = useTranslations("contact");
   const tError = useTranslations("contact.errors");
   const tStatus = useTranslations("contact.status");
+  const locale = useLocale();
 
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -97,6 +98,16 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
+          /*
+           * O idioma vai no corpo, e não é inferido no servidor a partir de
+           * headers: o `Accept-Language` do browser reflete a configuração do
+           * sistema, não a língua em que a pessoa escolheu navegar. Alguém com
+           * o Windows em português a ler o site em inglês deve receber o recibo
+           * em inglês.
+           *
+           * Mesma decisão da marcação — ver `booking-flow.tsx`.
+           */
+          locale,
           /*
            * Honeypot: lido do DOM no momento da submissão e não gerido pelo
            * react-hook-form. Mantém-no fora do schema e dos tipos do
